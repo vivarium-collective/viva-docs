@@ -34,6 +34,15 @@
     var axes = ledger.method_axes || {};
     var nonEng = new Set(ledger.method_non_engines || []);
     var engines = [], infra = [];
+    // Reverse ecosystem edges, so each engine knows what depends on it — the live
+    // bridge to the ecosystem map: who reuses it, and which workspaces pin it.
+    var reusedBy = {}, pinnedBy = {};
+    (ledger.repos || []).forEach(function (r) {
+      (r.reuses || []).forEach(function (t) { (reusedBy[t] = reusedBy[t] || []).push(r.name); });
+      (r.simulator_refs || []).forEach(function (sr) {
+        var t = sr && sr.repo; if (t) (pinnedBy[t] = pinnedBy[t] || []).push(r.name);
+      });
+    });
     (ledger.repos || []).forEach(function (r) {
       if (r.methods) {
         var m = r.methods;
@@ -41,6 +50,7 @@
           name: r.name, kind: r.kind, desc: (r.description || "").replace(/^Process-bigraph wrapper for\s*/i, ""),
           formalism: m.formalism || [], scale: m.scale || [], space: m.space || [], stoch: m.stoch || [],
           home: m.home || "engine",
+          reuses: r.reuses || [], reusedBy: (reusedBy[r.name] || []).sort(), pinnedBy: (pinnedBy[r.name] || []).sort(),
         });
       } else if (nonEng.has(r.name)) {
         infra.push({ name: r.name, desc: r.description || "" });
@@ -86,13 +96,14 @@
     var ax = DATA.axes;
     var rows = (ax.formalism || {}).order || [], cols = (ax[colAxis] || {}).order || [];
     var flab = (ax.formalism || {}).labels || {}, clab = (ax[colAxis] || {}).labels || {};
-    var M = {}, max = 0;
-    rows.forEach(function (r) { cols.forEach(function (c) { M[r + "|" + c] = 0; }); });
+    var M = {}, CE = {}, max = 0;
+    rows.forEach(function (r) { cols.forEach(function (c) { M[r + "|" + c] = 0; CE[r + "|" + c] = []; }); });
     DATA.engines.forEach(function (e) {
       e.formalism.forEach(function (r) { e[colAxis].forEach(function (c) {
-        if (M[r + "|" + c] != null) { M[r + "|" + c]++; max = Math.max(max, M[r + "|" + c]); }
+        var k = r + "|" + c; if (M[k] != null) { M[k]++; CE[k].push(e); max = Math.max(max, M[k]); }
       }); });
     });
+    DATA._cellEng = CE;
     var h = '<table class="mc-hm"><thead><tr><th></th>';
     cols.forEach(function (c) { h += '<th class="col">' + esc(clab[c] || c) + "</th>"; });
     h += "</tr></thead><tbody>";
@@ -115,16 +126,84 @@
     h += "</tbody></table>";
     $("mc-heatmap").innerHTML = h;
     $("mc-heatmap").querySelectorAll(".mc-cell[data-r]").forEach(function (cell) {
-      cell.addEventListener("click", function () {
-        filters.formalism = new Set([cell.dataset.r]);
-        filters[colAxis] = new Set([cell.dataset.c]);
-        syncChips(); renderGrid(); renderCount();
-        $("mc-grid").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+      cell.addEventListener("click", function () { openDrill(cell.dataset.r, cell.dataset.c, cell); });
+      cell.addEventListener("mouseenter", function () { showCellTip(cell); });
+      cell.addEventListener("mouseleave", hideCellTip);
     });
     var ramp = ""; [1, 2, 3, 4].forEach(function (n) { ramp += '<i style="background:' + cellColor(n, 4) + '"></i>'; });
     $("mc-ramp").innerHTML = ramp + ' <span style="margin-left:2px">more</span>';
   }
+
+  /* ---- cell drill-down + hover tooltip ---- */
+  function axLabels(ax) { return (DATA.axes[ax] || {}).labels || {}; }
+  function focusEngine(name) {
+    for (var k in filters) filters[k].clear();
+    syncChips(); renderGrid(); renderCount();
+    ROOT.querySelectorAll(".mc-card.focus").forEach(function (c) { c.classList.remove("focus"); });
+    var sel = (window.CSS && CSS.escape) ? CSS.escape(name) : name.replace(/"/g, '\\"');
+    var card = $("mc-grid").querySelector('.mc-card[data-engine="' + sel + '"]');
+    if (card) { card.classList.add("focus"); card.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  }
+  function openDrill(r, c, cellEl) {
+    var fl = axLabels("formalism"), cl = axLabels(colAxis);
+    var engines = (DATA._cellEng || {})[r + "|" + c] || [];
+    var host = $("mc-drill");
+    ROOT.querySelectorAll(".mc-cell.active").forEach(function (x) { x.classList.remove("active"); });
+    if (cellEl) cellEl.classList.add("active");
+    var otherAx = ["scale", "space", "stoch"].filter(function (a) { return a !== colAxis; });
+    var head = '<div class="mc-drill-head"><div><b>' + esc(fl[r] || r) + "</b> &times; <b>" + esc(cl[c] || c) +
+      '</b> <span class="mc-drill-n">' + engines.length + " engine" + (engines.length === 1 ? "" : "s") + "</span></div>" +
+      '<button class="mc-drill-x" type="button" aria-label="Close">&times;</button></div>';
+    var body;
+    if (engines.length) {
+      body = '<div class="mc-drill-list">' + engines.map(function (e) {
+        var chips = otherAx.reduce(function (acc, a) {
+          return acc.concat(e[a].map(function (v) { return (DATA.axes[a].labels[v] || v); }));
+        }, []);
+        var badges = (e.reusedBy.length ? '<span class="mc-badge" title="reused by: ' + esc(e.reusedBy.join(", ")) + '">◀ ' + e.reusedBy.length + "</span>" : "") +
+          (e.pinnedBy.length ? '<span class="mc-badge pin" title="pinned by: ' + esc(e.pinnedBy.join(", ")) + '">📌 ' + e.pinnedBy.length + "</span>" : "");
+        return '<div class="mc-drill-eng">' +
+          '<div class="mc-drill-eng-top"><button class="mc-drill-name" type="button" data-focus="' + esc(e.name) + '">' + esc(e.name) + "</button>" + badges + "</div>" +
+          '<div class="mc-drill-desc">' + esc((e.desc || "").slice(0, 110)) + "</div>" +
+          '<div class="mc-drill-chips">' + chips.map(function (t) { return '<span class="mc-tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+          '<div class="mc-drill-links"><a href="' + GH + esc(e.name) + '" target="_blank" rel="noopener">repo ↗</a>' +
+          '<a href="../map/#' + encodeURIComponent(e.name) + '">map node →</a>' +
+          '<button class="mc-linkbtn" type="button" data-focus="' + esc(e.name) + '">show in grid ↓</button></div>' +
+          "</div>";
+      }).join("") + "</div>";
+    } else {
+      var rowTotal = DATA.engines.filter(function (e) { return e.formalism.includes(r); }).length;
+      body = '<p class="mc-drill-empty">No engine occupies <b>' + esc(fl[r] || r) + "</b> &times; <b>" + esc(cl[c] || c) + "</b>." +
+        (rowTotal === 0 ? " Nothing in the ecosystem covers this formalism yet — see the gap ledger below." : "") + "</p>";
+    }
+    host.innerHTML = head + body;
+    host.hidden = false;
+    host.querySelector(".mc-drill-x").addEventListener("click", function () {
+      host.hidden = true; ROOT.querySelectorAll(".mc-cell.active").forEach(function (x) { x.classList.remove("active"); });
+    });
+    host.querySelectorAll("[data-focus]").forEach(function (b) {
+      b.addEventListener("click", function () { focusEngine(b.getAttribute("data-focus")); });
+    });
+    host.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function tipEl() {
+    var el = $("mc-tip");
+    if (!el) { el = document.createElement("div"); el.id = "mc-tip"; el.className = "mc-tip"; el.hidden = true; document.body.appendChild(el); }
+    return el;
+  }
+  function showCellTip(cell) {
+    var engines = (DATA._cellEng || {})[cell.dataset.r + "|" + cell.dataset.c] || [];
+    if (!engines.length) return;
+    var el = tipEl();
+    el.innerHTML = engines.map(function (e) { return esc(e.name); }).join("<br>");
+    el.hidden = false;
+    var rc = cell.getBoundingClientRect();
+    var top = rc.bottom + 6, left = Math.max(8, rc.left);
+    if (left + el.offsetWidth > window.innerWidth - 8) left = window.innerWidth - el.offsetWidth - 8;
+    if (top + el.offsetHeight > window.innerHeight - 8) top = rc.top - el.offsetHeight - 6;
+    el.style.top = top + "px"; el.style.left = left + "px";
+  }
+  function hideCellTip() { var el = $("mc-tip"); if (el) el.hidden = true; }
 
   /* ---- facets ---- */
   function renderChips() {
@@ -160,11 +239,15 @@
         .concat(e.space.map(function (v) { return spl[v] || v; }))
         .concat(e.stoch.map(function (v) { return stl[v] || v; }));
       var form = e.formalism.map(function (f) { return (fl[f] || f).replace(/ .*/, ""); }).join(" / ");
-      return '<div class="mc-card' + (e.home === "workspace" ? " inws" : "") + (show ? "" : " hidden") + '">' +
+      var badges = "";
+      if (e.reusedBy.length) badges += '<span class="mc-badge" title="reused by: ' + esc(e.reusedBy.join(", ")) + '">◀ ' + e.reusedBy.length + " reuse" + (e.reusedBy.length > 1 ? "s" : "") + "</span>";
+      if (e.pinnedBy.length) badges += '<span class="mc-badge pin" title="pinned by: ' + esc(e.pinnedBy.join(", ")) + '">📌 ' + e.pinnedBy.length + " study pin" + (e.pinnedBy.length > 1 ? "s" : "") + "</span>";
+      return '<div class="mc-card' + (e.home === "workspace" ? " inws" : "") + (show ? "" : " hidden") + '" data-engine="' + esc(e.name) + '">' +
         '<div class="mc-card-top"><a class="mc-card-name" href="' + GH + esc(e.name) + '" target="_blank" rel="noopener">' + esc(e.name) + "</a>" +
         '<span class="mc-card-form">' + esc(form) + "</span></div>" +
         '<div class="mc-card-desc">' + esc((e.desc || "").slice(0, 120)) + "</div>" +
         '<div class="mc-tags">' + tags.map(function (t) { return '<span class="mc-tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+        (badges ? '<div class="mc-badges">' + badges + "</div>" : "") +
         (e.home === "workspace" ? '<div class="mc-flag">◹ primitive still inside a workspace</div>' : "") +
         '<a class="mc-maplink" href="../map/#' + encodeURIComponent(e.name) + '">on the ecosystem map →</a>' +
         "</div>";
