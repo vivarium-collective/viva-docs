@@ -834,3 +834,9 @@
   border: 1px solid var(--md-default-fg-color--lighter); border-radius: 8px; padding: 7px 10px;
   font-size: 12px; line-height: 1.5; font-family: "Roboto Mono", ui-monospace, monospace;
   box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+
+/* drill-down as a cell-anchored popover (overrides the earlier inline panel) */
+.methods-cov .mc-drill { position: fixed; z-index: 9998; margin: 0; width: min(360px, 92vw);
+  max-height: 62vh; overflow-y: auto; box-shadow: 0 10px 34px rgba(0,0,0,.22); }
+.methods-cov .mc-drill-list { grid-template-columns: 1fr; }
+.methods-cov .mc-drill-head { position: sticky; top: 0; background: inherit; padding-top: 2px; margin-top: -2px; }
