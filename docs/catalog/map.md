@@ -42,6 +42,7 @@ Click any node to see what it reuses, what reuses it, which simulator its studie
       <div class="ecomap-desc" id="ecomap-pd"></div>
       <div class="ecomap-stats" id="ecomap-ps"></div>
       <div class="ecomap-rel" id="ecomap-pr"></div>
+      <a class="ecomap-repo" id="ecomap-pm">Methods &amp; coverage &rarr;</a>
       <a class="ecomap-repo" id="ecomap-pl" target="_blank" rel="noopener">View repository &rarr;</a>
     </aside>
   </div>

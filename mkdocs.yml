@@ -59,6 +59,7 @@ extra_css:
 extra_javascript:
   - javascripts/catalog.js
   - javascripts/catalog-map.js
+  - javascripts/catalog-methods.js
   - javascripts/loom-embed.js
 
 markdown_extensions:
@@ -139,6 +140,7 @@ nav:
   - Module catalog:
       - catalog.md
       - Ecosystem map: catalog/map.md
+      - Simulation methods: catalog/methods.md
   - Reference:
       - reference/index.md
       - reference/skills.md

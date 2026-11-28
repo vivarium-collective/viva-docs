@@ -170,6 +170,9 @@
       };
     });
     $("ecomap-pl").href = "https://github.com/vivarium-collective/" + n.id;
+    // Cross-link to the coverage page, focused on this engine (it reads #<repo>).
+    var pm = $("ecomap-pm");
+    if (pm) pm.href = "../methods/#" + encodeURIComponent(n.id);
     $("ecomap-panel").classList.add("open");
   }
 
