@@ -150,6 +150,7 @@
     var host = $("mc-drill");
     ROOT.querySelectorAll(".mc-cell.active").forEach(function (x) { x.classList.remove("active"); });
     if (cellEl) cellEl.classList.add("active");
+    window._mcDrillRC = { r: r, c: c };   // track by coords so it survives re-renders
     var otherAx = ["scale", "space", "stoch"].filter(function (a) { return a !== colAxis; });
     var head = '<div class="mc-drill-head"><div><b>' + esc(fl[r] || r) + "</b> &times; <b>" + esc(cl[c] || c) +
       '</b> <span class="mc-drill-n">' + engines.length + " engine" + (engines.length === 1 ? "" : "s") + "</span></div>" +
@@ -178,13 +179,55 @@
     }
     host.innerHTML = head + body;
     host.hidden = false;
-    host.querySelector(".mc-drill-x").addEventListener("click", function () {
-      host.hidden = true; ROOT.querySelectorAll(".mc-cell.active").forEach(function (x) { x.classList.remove("active"); });
-    });
+    positionDrill(host, cellEl);
+    host.querySelector(".mc-drill-x").addEventListener("click", closeDrill);
     host.querySelectorAll("[data-focus]").forEach(function (b) {
-      b.addEventListener("click", function () { focusEngine(b.getAttribute("data-focus")); });
+      b.addEventListener("click", function () { closeDrill(); focusEngine(b.getAttribute("data-focus")); });
     });
-    host.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  // Anchor the popover just below the clicked cell, flipping to stay on screen.
+  function positionDrill(host, cellEl) {
+    if (!cellEl) return;
+    host.style.visibility = "hidden";
+    var r = cellEl.getBoundingClientRect();
+    var w = host.offsetWidth, h = host.offsetHeight;
+    var left = r.left, top = r.bottom + 6;
+    if (left + w > window.innerWidth - 10) left = Math.max(10, window.innerWidth - w - 10);
+    if (top + h > window.innerHeight - 10) top = Math.max(10, r.top - h - 6);
+    if (top < 10) top = 10;
+    host.style.left = left + "px";
+    host.style.top = top + "px";
+    host.style.visibility = "";
+  }
+  function closeDrill() {
+    var host = document.getElementById("mc-drill");
+    if (host) host.hidden = true;
+    window._mcDrillRC = null;
+    var root = document.getElementById("methods-cov");
+    if (root) root.querySelectorAll(".mc-cell.active").forEach(function (x) { x.classList.remove("active"); });
+  }
+  // Keep the popover glued to its cell while the page scrolls/resizes, instead of
+  // closing on every micro-scroll. Re-finds the cell by coords so it survives a
+  // matrix re-render; if the cell is gone (axis toggled), closes.
+  function repositionDrill() {
+    var host = document.getElementById("mc-drill");
+    if (!host || host.hidden || !window._mcDrillRC) return;
+    var rc = window._mcDrillRC;
+    var cell = document.querySelector('#mc-heatmap .mc-cell[data-r="' + rc.r + '"][data-c="' + rc.c + '"]');
+    if (!cell) { closeDrill(); return; }
+    positionDrill(host, cell);
+  }
+  if (!window._mcDrillWired) {
+    window._mcDrillWired = true;
+    document.addEventListener("click", function (ev) {
+      var host = document.getElementById("mc-drill");
+      if (!host || host.hidden) return;
+      if (ev.target.closest && (ev.target.closest("#mc-drill") || ev.target.closest(".mc-cell"))) return;
+      closeDrill();
+    }, true);
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeDrill(); });
+    window.addEventListener("scroll", repositionDrill, true);
+    window.addEventListener("resize", repositionDrill);
   }
   function tipEl() {
     var el = $("mc-tip");
@@ -318,7 +361,7 @@
     ROOT.querySelectorAll(".mc-colbtn[data-colaxis]").forEach(function (b) {
       b.addEventListener("click", function () {
         ROOT.querySelectorAll(".mc-colbtn").forEach(function (x) { x.classList.remove("on"); });
-        b.classList.add("on"); colAxis = b.dataset.colaxis; renderHeatmap();
+        b.classList.add("on"); colAxis = b.dataset.colaxis; closeDrill(); renderHeatmap();
       });
     });
     $("mc-clear").addEventListener("click", function () {
