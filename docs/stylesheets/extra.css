@@ -787,3 +787,50 @@
 .methods-cov .mc-infra { border: 1px dashed var(--mc-line); border-radius: 10px; padding: 9px 12px; }
 .methods-cov .mc-infra-nm { font-family: var(--mc-mono); font-size: 12px; font-weight: 600; }
 .methods-cov .mc-infra-ds { font-size: 11px; color: var(--mc-soft); margin-top: 2px; }
+
+/* ===== Methods coverage — drill-down, badges, tooltip, polish ===== */
+.methods-cov .mc-cell { transition: background .12s, outline-color .12s, transform .08s; }
+.methods-cov .mc-cell.active { outline: 2.5px solid var(--mc-accent); outline-offset: 1px; }
+.methods-cov .mc-card { transition: outline-color .12s, box-shadow .12s; }
+.methods-cov .mc-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+
+/* sticky row-label column so formalism names stay put while scrolling the matrix */
+.methods-cov table.mc-hm th:first-child,
+.methods-cov table.mc-hm td.row {
+  position: sticky; left: 0; z-index: 2; background: var(--md-default-bg-color);
+  box-shadow: 1px 0 0 var(--mc-line);
+}
+
+/* reuse / usage badges on cards + in the drill list */
+.methods-cov .mc-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.methods-cov .mc-badge { font-size: 10.5px; font-family: var(--mc-mono); color: var(--mc-soft);
+  border: 1px solid var(--mc-line); border-radius: 5px; padding: 1px 6px; white-space: nowrap; cursor: default; }
+.methods-cov .mc-badge.pin { color: var(--mc-accent); border-color: color-mix(in srgb, var(--mc-accent) 40%, transparent); }
+
+/* drill-down panel */
+.methods-cov .mc-drill { border: 1px solid var(--mc-accent); border-radius: 14px; padding: 14px 16px;
+  margin: 14px 0 4px; background: color-mix(in srgb, var(--mc-accent) 5%, var(--md-default-bg-color));
+  animation: mc-drill-in .16s ease; }
+@keyframes mc-drill-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.methods-cov .mc-drill-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; font-size: 14px; }
+.methods-cov .mc-drill-n { font-family: var(--mc-mono); font-size: 12px; color: var(--mc-soft); }
+.methods-cov .mc-drill-x { border: 0; background: transparent; font-size: 20px; line-height: 1; cursor: pointer; color: var(--mc-soft); }
+.methods-cov .mc-drill-x:hover { color: var(--mc-fg); }
+.methods-cov .mc-drill-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 9px; }
+.methods-cov .mc-drill-eng { border: 1px solid var(--mc-line); border-radius: 10px; padding: 10px 12px; background: var(--md-default-bg-color); display: grid; gap: 5px; }
+.methods-cov .mc-drill-eng-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.methods-cov .mc-drill-name { font-family: var(--mc-mono); font-size: 13px; font-weight: 700; color: var(--mc-accent); border: 0; background: transparent; padding: 0; cursor: pointer; }
+.methods-cov .mc-drill-name:hover { text-decoration: underline; }
+.methods-cov .mc-drill-desc { font-size: 11.5px; color: var(--mc-soft); line-height: 1.4; }
+.methods-cov .mc-drill-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.methods-cov .mc-drill-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; align-items: center; }
+.methods-cov .mc-linkbtn { border: 0; background: transparent; color: var(--mc-accent); font: inherit; font-size: 11.5px; cursor: pointer; padding: 0; }
+.methods-cov .mc-linkbtn:hover { text-decoration: underline; }
+.methods-cov .mc-drill-empty { font-size: 13px; color: var(--mc-soft); margin: 2px 0; }
+
+/* floating cell tooltip (appended to <body>, so themed from Material vars directly) */
+.mc-tip { position: fixed; z-index: 9999; pointer-events: none; max-width: 260px;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+  border: 1px solid var(--md-default-fg-color--lighter); border-radius: 8px; padding: 7px 10px;
+  font-size: 12px; line-height: 1.5; font-family: "Roboto Mono", ui-monospace, monospace;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18); }

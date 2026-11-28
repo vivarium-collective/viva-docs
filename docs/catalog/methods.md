@@ -41,8 +41,9 @@ the [map](map.md); a newly-added engine shows up here untagged until it's classi
     <div class="mc-hm-scroll"><div id="mc-heatmap"></div></div>
     <div class="mc-legend">
       <span class="mc-ramp" id="mc-ramp"></span>
-      <span>engines per cell — a dashed empty cell is a candidate hole; <span class="mc-gapmark">!</span> rows have no engine (see the gap ledger). Click a cell to filter the grid.</span>
+      <span>engines per cell — a dashed empty cell is a candidate hole; <span class="mc-gapmark">!</span> rows have no engine (see the gap ledger). Hover a cell to preview; click to drill in.</span>
     </div>
+    <div class="mc-drill" id="mc-drill" hidden></div>
 
     <div class="mc-sec-head"><h2>Engines</h2></div>
     <div class="mc-toolbar">
