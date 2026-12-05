@@ -115,6 +115,7 @@ nav:
   - Get started:
       - start-here.md
       - quickstart.md
+      - Using viva in chat: using-in-chat.md
   - Foundations:
       - foundations/index.md
       - foundations/what-is-viva-eco.md

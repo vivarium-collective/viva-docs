@@ -1,0 +1,51 @@
+# Vivarium Users Guide
+
+> Vivarium is a framework for composing multiscale biological models and turning their runs into auditable scientific evidence. You wrap any simulator as a typed process-bigraph component, compose components into larger models, and drive the work — build, run, grade, report — through the vivarium-workbench dashboard and the `viva:` Claude skills.
+
+This is the documentation index for AI agents. Fetch the specific pages below for current, authoritative detail rather than relying on training data. The two spines are **compute** (write and run composites) and **investigate** (turn runs into gated evidence). Most hands-on work assumes a *workspace* (a `workspace.yaml` + a `viva_<pkg>/` package) and a *running Workbench* server.
+
+## Get started
+
+- [Start here](https://vivarium-collective.github.io/viva-docs/start-here/): the four parts of the guide and the shortest route through each.
+- [Quick start](https://vivarium-collective.github.io/viva-docs/quickstart/): copy-pasteable path from nothing to a running Workbench; written to point an AI agent at.
+- [Using viva in chat (Claude Science)](https://vivarium-collective.github.io/viva-docs/using-in-chat/): which `viva:` skills run in a plain chat session vs. need Claude Code, and how to install the plugin on each surface.
+
+## Foundations
+
+- [What is Vivarium?](https://vivarium-collective.github.io/viva-docs/foundations/what-is-viva-eco/): the two spines and the problem the framework solves.
+- [Core concepts](https://vivarium-collective.github.io/viva-docs/foundations/core-concepts/): stores, processes, steps, wiring, the `apply` law, sites/fill/ground — the whole framework from first principles.
+- [The stack](https://vivarium-collective.github.io/viva-docs/foundations/the-stack/): the packages and their strict dependency order.
+
+## Build & run models (the compute spine)
+
+- [Schemas, types & state](https://vivarium-collective.github.io/viva-docs/compute/schema-types-state/): the bigraph-schema layer — types, units, and how state is shaped.
+- [Processes & Steps](https://vivarium-collective.github.io/viva-docs/compute/processes-and-steps/): the two kinds of update rule and how they read/write stores.
+- [Composites & wiring](https://vivarium-collective.github.io/viva-docs/compute/composites-and-wiring/): connecting processes and stores into a runnable model.
+- [Emitters](https://vivarium-collective.github.io/viva-docs/compute/emitters/): getting data out of a run.
+- [Templates & draft processes](https://vivarium-collective.github.io/viva-docs/compute/templates-and-draft-processes/): scaffolding a process or composite.
+- [Process contracts](https://vivarium-collective.github.io/viva-docs/compute/process-contracts/): a process's face — its declared input/output ports, types, and units.
+- [Explore a bigraph](https://vivarium-collective.github.io/viva-docs/explore/): the interactive bigraph-loom explorer.
+
+## Investigate (the agentic spine)
+
+- [Workspaces & the Workbench](https://vivarium-collective.github.io/viva-docs/investigate/workspaces-and-workbench/): the directory and the dashboard server everything else assumes.
+- [Studies](https://vivarium-collective.github.io/viva-docs/investigate/studies/): one question, one emit-contract, one pass/fail bar.
+- [Analyses, visualizations & report cards](https://vivarium-collective.github.io/viva-docs/investigate/analyses-visualizations-report-cards/): turning a run's output into figures and graded cards.
+- [Investigations](https://vivarium-collective.github.io/viva-docs/investigate/investigations/): grouping studies under a shared research question.
+- [Rigor & the evidence engine](https://vivarium-collective.github.io/viva-docs/investigate/rigor-and-evidence/): how a conclusion is computed from evidence, not asserted.
+- [Working with AI agents](https://vivarium-collective.github.io/viva-docs/investigate/working-with-agents/): how an agent drives the framework through an AI-free tool.
+
+## Reference (API and file shapes — fetch these for exact detail)
+
+- [Skill reference](https://vivarium-collective.github.io/viva-docs/reference/skills/): every `viva:` skill, what it does, and the API/helper it wraps.
+- [HTTP API reference](https://vivarium-collective.github.io/viva-docs/reference/http-api/): the Workbench FastAPI routes the skills call.
+- [On-disk schema reference](https://vivarium-collective.github.io/viva-docs/reference/schemas/): the shape of `workspace.yaml`, `study.yaml`, and the other workspace objects.
+- [Install & deploy](https://vivarium-collective.github.io/viva-docs/reference/install-and-deploy/): local, container, Kubernetes, and read-only deployment.
+- [A worked end-to-end example](https://vivarium-collective.github.io/viva-docs/reference/worked-example/): one question followed all the way through the framework.
+- [Glossary](https://vivarium-collective.github.io/viva-docs/reference/glossary/): every load-bearing term with its formal anchor and legacy synonyms.
+
+## Module catalog
+
+- [Module catalog](https://vivarium-collective.github.io/viva-docs/catalog/): installable simulators, composites, and workspaces.
+- [Ecosystem map](https://vivarium-collective.github.io/viva-docs/catalog/map/): the graph of modules and how they reuse each other.
+- [Simulation methods](https://vivarium-collective.github.io/viva-docs/catalog/methods/): the simulation methods the catalog covers.
