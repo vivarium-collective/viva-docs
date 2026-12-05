@@ -76,14 +76,18 @@ shape is:
    as files, and `viva:model` to scaffold a simulator wrapper. `viva:reason`
    generates the authored prose and fills.
 2. **Install viva as a library.** If the session has a **package tool**, add
-   `viva-superpowers`, `process-bigraph`, `bigraph-schema`, `vivarium-workbench`,
-   and the workspace's own package with it (so the work lands in the session's
-   notebook and export trail). Fall back to plain `pip` only if there's no package
-   tool.
-3. **Run and render headless.** `viva:run` / `viva:study run-baseline` execute the
-   composite with the Workbench **CLI** (`vwb run` / `vwb smoke`) against the
-   workspace files — no server. `viva:report` renders a static HTML bundle with
-   `vivarium-workbench-publish --workspace . --out <dir>`.
+   `uv`, `viva-superpowers`, `process-bigraph`, `bigraph-schema`,
+   `vivarium-workbench`, and the workspace's own package with it (so the work lands
+   in the session's notebook and export trail). `uv` is required — `vwb
+   scaffold-workspace` and running a composite shell out to it. Fall back to plain
+   `pip` only if there's no package tool.
+3. **Sync the workspace, then run and render headless.** Run `uv sync` in the
+   workspace first, so the composite runs inside the workspace's own `.venv` — the
+   environment the session records — rather than a stray interpreter. Then
+   `viva:run` / `viva:study run-baseline` execute the composite with the Workbench
+   **CLI** (`vwb run` / `vwb smoke`) against the workspace files — no server.
+   `viva:report` renders a static HTML bundle with `vivarium-workbench-publish
+   --workspace . --out <dir>`.
 4. **Publish.** Publish that HTML report as an **artifact**, and export the
    session's notebook for the reproducible trail.
 
