@@ -92,11 +92,12 @@ run stream, `viva:explore` / `viva:viz` / `viva:discover` — open the workspace
 **Claude Code** and start the server with `viva:workbench start`.
 
 !!! note "Packaging note"
-    The headless path needs the Python packages to install in the session. The
-    `vivarium-workbench[xarray]` stack installs from prebuilt wheels on
-    package-managed surfaces like Claude Science; if a dependency has no wheel,
-    prefer the session's package tool (which resolves wheels) over a from-source
-    `pip` build.
+    The headless path installs `vivarium-workbench` and its emitters stack, so use
+    **`viva-emitters` 0.4.8 or later**. Earlier versions require `unum`, which has
+    no prebuilt wheel on PyPI and fails to build on wheel-only installers like
+    Claude Science; from 0.4.8 the xarray emitter treats `unum` as optional, so the
+    stack installs cleanly from wheels. Prefer the session's package tool (which
+    resolves wheels) over a from-source `pip` build.
 
 !!! note "On the roadmap — a hosted connector"
     A **hosted MCP connector** ([`viva-mcp`](https://github.com/vivarium-collective/viva-mcp),
