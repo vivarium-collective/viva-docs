@@ -81,13 +81,14 @@ shape is:
    in the session's notebook and export trail). `uv` is required — `vwb
    scaffold-workspace` and running a composite shell out to it. Fall back to plain
    `pip` only if there's no package tool.
-3. **Sync the workspace, then run and render headless.** Run `uv sync` in the
-   workspace first, so the composite runs inside the workspace's own `.venv` — the
-   environment the session records — rather than a stray interpreter. Then
-   `viva:run` / `viva:study run-baseline` execute the composite with the Workbench
-   **CLI** (`vwb run` / `vwb smoke`) against the workspace files — no server.
-   `viva:report` renders a static HTML bundle with `vivarium-workbench-publish
-   --workspace . --out <dir>`.
+3. **Run and render headless.** `viva:run` / `viva:study run-baseline` execute the
+   composite with the Workbench **CLI** (`vwb run` / `vwb smoke`) against the
+   workspace files — no server. Running from the **package-tool environment**
+   (step 2) is recommended — it keeps the run in the session's notebook and export
+   trail. A separate `uv sync` of the workspace's own `.venv` is optional: use it
+   only to pin the run to the workspace's locked environment instead of the
+   package-tool one. `viva:report` renders a static HTML bundle with
+   `vivarium-workbench-publish --workspace . --out <dir>`.
 4. **Publish.** Publish that HTML report as an **artifact**, and export the
    session's notebook for the reproducible trail.
 
