@@ -116,6 +116,22 @@ lays out a short, numbered path for each — or jump straight to
 [Build a model](compute/processes-and-steps.md),
 [Do science](investigate/studies.md), or the [Reference](reference/index.md).
 
+## Build models with Claude
+
+The **viva** plugin drives everything here with Claude — in **Claude Code**, **Cowork**,
+and **Claude Science** (claude.ai chats). Install it, then describe the model you want:
+
+- *"Scaffold a vivarium workspace, build a Lotka–Volterra predator–prey composite, run it for 100 steps, and show the trajectory."*
+- *"Wrap this SBML model as a process-bigraph step and run a time course."*
+- *"Compare two parameterizations of my model as a gated study and publish a report."*
+
+In Claude Science the authoring and run skills work from the package-tool environment, so
+the work stays in the chat's notebook and export trail. See **[Using viva in chat](using-in-chat.md)**
+for the end-to-end workflow.
+
+**Install** — in Claude Code: `/plugin install viva@viva-superpowers`; in the Claude app:
+Customize → Plugins → Add → Add from a repository → `vivarium-collective/viva-superpowers`.
+
 ## What a composed model looks like
 
 <figure class="viva-figure">
