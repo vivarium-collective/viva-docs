@@ -36,10 +36,10 @@ a starter workspace, and a smoke check — in one command:
 vivarium-workbench local init
 ```
 
-!!! warning "If `local` isn't recognized yet"
-    The published `vivarium-workbench` release doesn't yet carry the `local`
-    command. Until the next release is out, run it straight from git — no install
-    needed:
+!!! tip "Run it without installing, or straight from `main`"
+    `local` ships in `vivarium-workbench` ≥ 0.6.15. To run it without installing
+    anything first — or to run the very latest from `main`, or if your installed
+    copy predates the command — use `uvx`:
 
     ```bash
     uvx --from git+https://github.com/vivarium-collective/vivarium-workbench \
