@@ -123,6 +123,30 @@ server:
 
 ---
 
+## Smoke-test it: Lotka–Volterra
+
+`vwb local init` leaves a **`lotka-volterra`** composite in the starter workspace —
+the canonical predator–prey model — so you can prove the whole local path end to
+end, whichever way you drive it. Run it for about **20 steps**; a clean run shows
+prey rising and crashing with the predator peak **lagging behind** it — the
+textbook cycle.
+
+- **With the skills** (Claude Code, or a connected machine):
+  `viva:run pbg_smoke.composites.lotka-volterra --steps 20` — runs the composite and
+  summarizes the emitted `prey` / `predator` series. (`--steps` is *simulated time*;
+  the model integrates at interval `0.1` with forward-Euler, which drifts over long
+  runs, so keep it around 20 for one clean cycle.)
+- **Through the `viva-local` connector**: ask the agent to *run the lotka-volterra
+  composite for 20 steps and fetch the results* — it calls `run_simulation` (id
+  `pbg_smoke.composites.lotka-volterra`) then `fetch_results`.
+- **In the dashboard**: open the workspace, pick `lotka-volterra`, run ~20 steps,
+  and watch the trajectory.
+
+A hosted sandbox with no server uses the headless library path instead — see
+[Using viva in chat](using-in-chat.md).
+
+---
+
 ## Which surface?
 
 | | Setup | Runs on | Works offline |
