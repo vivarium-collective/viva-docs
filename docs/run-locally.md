@@ -1,0 +1,135 @@
+---
+title: Run Vivarium locally
+tags:
+  - getting-started
+  - agents
+  - workspace
+---
+# Run Vivarium locally
+
+[Using viva in chat](using-in-chat.md) drives the stack from a hosted Claude
+session. This page is its local counterpart: the whole thing — the Workbench, the
+simulators, your editable checkouts — on **your own machine**, with an AI agent
+driving it over a **local connector**. No hosted backend, and after the first
+install, no internet.
+
+!!! abstract "When local is the right surface"
+    Reach for the local path when you want to:
+
+    - **Work offline**, or against **private repositories** the hosted session can't clone.
+    - Drive **editable checkouts** of your own simulators and iterate on their code.
+    - Use **your own compute** (a workstation, a lab box) rather than a hosted runtime.
+    - Keep a **backup** that still works when the hosted connector is unreachable.
+
+    If none of those apply, the hosted connector is less setup — start with
+    [Using viva in chat](using-in-chat.md).
+
+---
+
+## One command: `vwb local init`
+
+From nothing to a working local run — a self-contained virtualenv, the Workbench,
+a starter workspace, and a smoke check — in one command:
+
+```bash
+# needs uv + git + Python ≥ 3.11 (see Install & deploy for why)
+vivarium-workbench local init
+```
+
+It builds a self-contained tree at **`~/claude-science/viva`**: a `uv` venv,
+`vivarium-workbench` installed into it, a scaffolded starter workspace, a 1-minute
+smoke run to prove the pipeline end to end, and a printed next step. Nothing leaks
+into your global environment.
+
+!!! tip "See the plan before it runs"
+    `vivarium-workbench local init --dry-run` prints every step — the target
+    directory, the install mode, and the exact shell commands — without creating or
+    installing anything.
+
+| Flag | What it does |
+|---|---|
+| `--dir <path>` | Target directory (default `~/claude-science/viva`). |
+| `--dev` | Editable git clones of the framework trio — `vivarium-workbench`, `viva-superpowers`, `discovery-engine` — instead of a pinned install. Use this to hack on the framework itself. |
+| `--ref <ref>` | The git ref/tag the pinned install resolves (default `main`). |
+| `--python <ver>` | Python version for the venv (e.g. `3.12`); defaults to uv's choice. |
+| `--vivaapi` | Also install the viva-api (SMS) backend extra. |
+| `--no-smoke` | Skip the final smoke check. |
+| `--dry-run` | Print the plan and stop. |
+
+!!! note "Why the pinned install comes from git, not PyPI"
+    `vivarium-workbench` pulls `bigraph-loom`, `viva-superpowers`, and
+    `discovery-engine` as **direct git dependencies** — something a PyPI wheel can't
+    declare. So the default install resolves `vivarium-workbench @ git+…@<ref>`
+    rather than a PyPI version, and `--ref` is how you pin it.
+
+---
+
+## Drive it with a local connector: `viva-local`
+
+The local answer to the hosted [`viva-mcp`](https://github.com/vivarium-collective/viva-mcp)
+connector is **`viva-local`**: a local **MCP server over one workspace**, backed by
+the Workbench itself — no hosted backend, no internet. It's the backup path when the
+hosted service is unreachable, and the way to drive runs entirely offline.
+
+```bash
+# register it as a connector in Claude Code (run from the workspace, or pass --workspace)
+claude mcp add viva-local -- vivarium-workbench mcp --workspace .
+```
+
+Every workspace scaffolded from the template already ships a `.mcp.json` declaring
+`viva-local`, so in a fresh workspace you just **enable it when Claude Code prompts**
+(or via `/mcp`) — no manual registration.
+
+The connector exposes five tools:
+
+| Tool | What it does |
+|---|---|
+| `whoami` | Reports the backend (`local-workbench`), the workspace, and the Workbench version. |
+| `list_catalog` | Lists the modules available to the workspace. |
+| `run_simulation` | Runs a **named composite from the workspace catalog** and returns a run id. |
+| `simulation_status` | Polls a run to completion. |
+| `list_simulations` | Lists the workspace's runs. |
+
+The tool names mirror the hosted connector where the semantics match, so a client or
+skill fails over between them with little change. Two honest differences, by design:
+
+- `run_simulation` runs a composite **you already have in the workspace catalog**, by
+  its **fully-qualified id** (`<package>.composites.<name>`) — the Workbench model,
+  not an arbitrary submitted document.
+- Every run is **local and anonymous**.
+
+---
+
+## See it live in the hosted UI
+
+The Workbench renders a full dashboard locally. Two ways to look at a running local
+server:
+
+1. **Open it directly** — `vivarium-workbench serve --workspace .` prints a URL like
+   `http://localhost:8765/`. Opening that is same-origin and always works.
+2. **Use the always-latest hosted UI against your local data.** Allow the hub origin
+   to read your server, then point the hosted frontend at it:
+
+   ```bash
+   vivarium-workbench serve --workspace . --hub-origin https://vivaworkbench.org
+   # then open:  https://vivaworkbench.org/app/?api=http://localhost:<port>
+   ```
+
+   This is **read-only**: the hosted UI renders your local workspace, but writes stay
+   same-origin (local). Chrome/Edge work out of the box; **Safari** blocks
+   `http://localhost` from an HTTPS page as mixed content, so there option 1 is
+   simplest.
+
+---
+
+## Which surface?
+
+| | Setup | Runs on | Works offline |
+|---|---|---|---|
+| **Hosted connector** ([`viva-mcp`](using-in-chat.md)) | None — just install the plugin | A hosted cosimulation service | No |
+| **Local connector** (`viva-local`, this page) | `vwb local init`, then enable `viva-local` | Your machine, via the Workbench | **Yes** |
+| **Claude Code + live dashboard** | A workspace + `viva:workbench start` | Your machine, with the full interactive dashboard | Yes |
+
+---
+
+**Next:** [Using viva in chat](using-in-chat.md) · [Install & deploy](reference/install-and-deploy.md) · [Workspaces & the Workbench](investigate/workspaces-and-workbench.md) · [Skill reference](reference/skills.md)

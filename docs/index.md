@@ -127,7 +127,8 @@ and **Claude Science** (claude.ai chats). Install it, then describe the model yo
 
 In Claude Science the authoring and run skills work from the package-tool environment, so
 the work stays in the chat's notebook and export trail. See **[Using viva in chat](using-in-chat.md)**
-for the end-to-end workflow.
+for the end-to-end workflow — or **[Run Vivarium locally](run-locally.md)** to run the whole stack
+on your own machine, offline, with a local connector.
 
 **Install** — in Claude Code: `/plugin install viva@viva-superpowers`; in the Claude app:
 Customize → Plugins → Add → Add from a repository → `vivarium-collective/viva-superpowers`.
