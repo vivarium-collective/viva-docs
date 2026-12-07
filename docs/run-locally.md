@@ -32,14 +32,16 @@ From nothing to a working local run — a self-contained virtualenv, the Workben
 a starter workspace, and a smoke check — in one command:
 
 ```bash
-# needs uv + git + Python ≥ 3.11 (see Install & deploy for why)
-vivarium-workbench local init
+# no install needed — just uv + git + Python ≥ 3.11 (see Install & deploy for why)
+uvx --from vivarium-workbench vivarium-workbench local init
 ```
 
-!!! warning "If `local` isn't recognized yet"
-    The published `vivarium-workbench` release doesn't yet carry the `local`
-    command. Until the next release is out, run it straight from git — no install
-    needed:
+`local` ships in `vivarium-workbench` ≥ 0.6.15 (on PyPI), so `uvx` runs it without
+installing anything first.
+
+!!! tip "Already installed, or want the very latest?"
+    If `vivarium-workbench` is already installed, just run `vwb local init`. To run the
+    very latest from `main` instead of the published release, point `uvx` at git:
 
     ```bash
     uvx --from git+https://github.com/vivarium-collective/vivarium-workbench \
@@ -60,7 +62,8 @@ into your global environment.
 |---|---|
 | `--dir <path>` | Target directory (default `~/claude-science/viva`). |
 | `--dev` | Editable git clones of the framework trio — `vivarium-workbench`, `viva-superpowers`, `discovery-engine` — instead of a pinned install. Use this to hack on the framework itself. |
-| `--ref <ref>` | The git ref/tag the pinned install resolves (default `main`). |
+| `--pypi` | Install the published release from **PyPI** instead of from git. Needs no git host, so it works in a restricted sandbox (e.g. Claude's *Run code on this computer*). Pins the running version; mutually exclusive with `--dev`. Requires `vivarium-workbench` ≥ 0.6.16. |
+| `--ref <ref>` | The git ref/tag the pinned (git) install resolves (default `main`); ignored under `--pypi`. |
 | `--python <ver>` | Python version for the venv (e.g. `3.12`); defaults to uv's choice. |
 | `--vivaapi` | Also install the viva-api (SMS) backend extra. |
 | `--no-smoke` | Skip the final smoke check. |
@@ -71,6 +74,11 @@ into your global environment.
     `discovery-engine` as **direct git dependencies** — something a PyPI wheel can't
     declare. So the default install resolves `vivarium-workbench @ git+…@<ref>`
     rather than a PyPI version, and `--ref` is how you pin it.
+
+    **In a sandbox with no git host** (Claude's *Run code on this computer*, which
+    allows PyPI but no other websites), pass `--pypi`: it installs the published
+    release and its PyPI-resolved dependencies instead, so the whole local path —
+    install, scaffold, smoke — runs from PyPI alone.
 
 ---
 
@@ -120,7 +128,10 @@ The Workbench renders a full dashboard locally. Two ways to look at a running lo
 server:
 
 1. **Open it directly** — `vivarium-workbench serve --workspace .` prints a URL like
-   `http://localhost:8765/`. Opening that is same-origin and always works.
+   `http://localhost:8765/`. Opening that is same-origin and always works. On a
+   **remote** machine (a connected lab box) the server is on *its* localhost, so reach
+   it over an SSH tunnel: `ssh -L 8765:localhost:<port> <machine>`, then open
+   `http://localhost:8765/`.
 2. **Use the always-latest hosted UI against your local data.** Allow the hub origin
    to read your server, then point the hosted frontend at it:
 
@@ -167,12 +178,37 @@ three ways to provide one.
 
 ### On a connected machine (recommended)
 
-In a chat, open **Compute → Add compute**, run the printed command on the machine to
-register it, then connect it. From then on, say *"Run this on `<hostname>`"* and the
-skills — and the `viva-local` connector — execute against **that machine's own
-installs**, including editable dev checkouts and a live dashboard. Only files under
-**`~/claude-science`** are visible to the connected machine, which is why
+!!! warning "Add compute connects **Linux** machines"
+    A lab box, workstation, or always-on server running Linux. A Mac or Windows laptop
+    is **not** eligible here — it only gets the *Run code on this computer* sandbox
+    (next section). On a Team plan, an Owner first enables *Code execution on remote
+    machines* under **Organization settings → Claude Science**.
+
+Connecting is a few steps, and **you** do them — Claude can't click the UI:
+
+1. In the chat, select **Compute → Add compute** and **copy the command**.
+2. **Run it on the machine.** It installs the latest Claude Code and starts
+   `claude remote-control --only-plugins claude-science`. **Leave that running**, sign
+   in with the same account, and answer the prompts (it may ask for missing system
+   packages such as `bubblewrap`) until it says **Ready**.
+3. Back in **Add compute**, select **Look again**, pick the machine, then **Connect**
+   and **Allow**.
+
+A machine serves **one chat at a time**, and after a reboot you **rerun that same
+command**. Once connected, say *"Run this on `<hostname>`"* and Claude works on that
+machine — against its own installs, including editable dev checkouts and a live
+dashboard. Only files under **`~/claude-science`** are visible to it, which is why
 `vwb local init` defaults its tree there.
+
+!!! note "How `viva-local` runs here"
+    On a connected machine, `viva-local` does **not** appear as a chat connector you
+    enable. Claude drives it **from code cells (or the skills)** on that machine. You
+    just ask in plain language, e.g.:
+
+    > *Run this on `lab-01`: list the composites, then run `lotka-volterra` for 20
+    > steps and plot the prey/predator cycle.*
+
+    The run stays on your machine and is recorded in the chat's notebook.
 
 ### On this computer (quick private runs)
 
@@ -180,6 +216,16 @@ Claude's **"Run code on this computer"** sandbox is for quick, private runs: an
 Apple-silicon Mac or 64-bit non-Arm Windows, your attached files only, no GPU, Python
 packages but no other websites. It **can't** use editable dev checkouts or host a local
 dashboard — for those, use a connected machine or Claude Code.
+
+Because it allows **PyPI but no other websites**, install with `--pypi` (a PyPI-only
+install — the default git install can't reach its hosts here):
+
+```bash
+uvx vivarium-workbench local init --pypi
+```
+
+Then drive it exactly as above — ask the agent to *list the composites, run
+`lotka-volterra` for 20 steps, and fetch the results*.
 
 ### For institutions
 
