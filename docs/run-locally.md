@@ -62,7 +62,8 @@ into your global environment.
 |---|---|
 | `--dir <path>` | Target directory (default `~/claude-science/viva`). |
 | `--dev` | Editable git clones of the framework trio — `vivarium-workbench`, `viva-superpowers`, `discovery-engine` — instead of a pinned install. Use this to hack on the framework itself. |
-| `--ref <ref>` | The git ref/tag the pinned install resolves (default `main`). |
+| `--pypi` | Install the published release from **PyPI** instead of from git. Needs no git host, so it works in a restricted sandbox (e.g. Claude's *Run code on this computer*). Pins the running version; mutually exclusive with `--dev`. Requires `vivarium-workbench` ≥ 0.6.16. |
+| `--ref <ref>` | The git ref/tag the pinned (git) install resolves (default `main`); ignored under `--pypi`. |
 | `--python <ver>` | Python version for the venv (e.g. `3.12`); defaults to uv's choice. |
 | `--vivaapi` | Also install the viva-api (SMS) backend extra. |
 | `--no-smoke` | Skip the final smoke check. |
@@ -73,6 +74,11 @@ into your global environment.
     `discovery-engine` as **direct git dependencies** — something a PyPI wheel can't
     declare. So the default install resolves `vivarium-workbench @ git+…@<ref>`
     rather than a PyPI version, and `--ref` is how you pin it.
+
+    **In a sandbox with no git host** (Claude's *Run code on this computer*, which
+    allows PyPI but no other websites), pass `--pypi`: it installs the published
+    release and its PyPI-resolved dependencies instead, so the whole local path —
+    install, scaffold, smoke — runs from PyPI alone.
 
 ---
 
@@ -210,6 +216,16 @@ Claude's **"Run code on this computer"** sandbox is for quick, private runs: an
 Apple-silicon Mac or 64-bit non-Arm Windows, your attached files only, no GPU, Python
 packages but no other websites. It **can't** use editable dev checkouts or host a local
 dashboard — for those, use a connected machine or Claude Code.
+
+Because it allows **PyPI but no other websites**, install with `--pypi` (a PyPI-only
+install — the default git install can't reach its hosts here):
+
+```bash
+uvx vivarium-workbench local init --pypi
+```
+
+Then drive it exactly as above — ask the agent to *list the composites, run
+`lotka-volterra` for 20 steps, and fetch the results*.
 
 ### For institutions
 
