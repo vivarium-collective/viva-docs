@@ -80,7 +80,7 @@ Every workspace scaffolded from the template already ships a `.mcp.json` declari
 `viva-local`, so in a fresh workspace you just **enable it when Claude Code prompts**
 (or via `/mcp`) — no manual registration.
 
-The connector exposes five tools:
+The connector exposes six tools — the full run loop, **run → status → fetch**:
 
 | Tool | What it does |
 |---|---|
@@ -89,6 +89,7 @@ The connector exposes five tools:
 | `run_simulation` | Runs a **named composite from the workspace catalog** and returns a run id. |
 | `simulation_status` | Polls a run to completion. |
 | `list_simulations` | Lists the workspace's runs. |
+| `fetch_results` | Returns a completed run's emitted observables plus a bounded, downsampled trajectory. |
 
 The tool names mirror the hosted connector where the semantics match, so a client or
 skill fails over between them with little change. Two honest differences, by design:
