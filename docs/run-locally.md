@@ -36,6 +36,16 @@ a starter workspace, and a smoke check — in one command:
 vivarium-workbench local init
 ```
 
+!!! warning "If `local` isn't recognized yet"
+    The published `vivarium-workbench` release doesn't yet carry the `local`
+    command. Until the next release is out, run it straight from git — no install
+    needed:
+
+    ```bash
+    uvx --from git+https://github.com/vivarium-collective/vivarium-workbench \
+      vivarium-workbench local init
+    ```
+
 It builds a self-contained tree at **`~/claude-science/viva`**: a `uv` venv,
 `vivarium-workbench` installed into it, a scaffolded starter workspace, a 1-minute
 smoke run to prove the pipeline end to end, and a printed next step. Nothing leaks
@@ -76,27 +86,30 @@ hosted service is unreachable, and the way to drive runs entirely offline.
 claude mcp add viva-local -- vivarium-workbench mcp --workspace .
 ```
 
-Every workspace scaffolded from the template already ships a `.mcp.json` declaring
+Both the template scaffold and **`vwb local init`** ship a `.mcp.json` declaring
 `viva-local`, so in a fresh workspace you just **enable it when Claude Code prompts**
 (or via `/mcp`) — no manual registration.
 
-The connector exposes six tools — the full run loop, **run → status → fetch**:
+The connector exposes seven tools — the full run loop, **run → status → fetch**:
 
 | Tool | What it does |
 |---|---|
 | `whoami` | Reports the backend (`local-workbench`), the workspace, and the Workbench version. |
-| `list_catalog` | Lists the modules available to the workspace. |
-| `run_simulation` | Runs a **named composite from the workspace catalog** and returns a run id. |
+| `catalog` | Lists the modules installed in the workspace and the process classes they provide. |
+| `list_composites` | Lists the runnable composites, each with its full id **and** its short name. |
+| `run_simulation` | Runs a **named composite from the workspace catalog** (by short name or full id) and returns a run id. |
 | `simulation_status` | Polls a run to completion. |
 | `list_simulations` | Lists the workspace's runs. |
 | `fetch_results` | Returns a completed run's emitted observables plus a bounded, downsampled trajectory. |
 
-The tool names mirror the hosted connector where the semantics match, so a client or
+The tool names mirror the hosted connector where the semantics match (`whoami`,
+`catalog`, `run_simulation`, `simulation_status`, `fetch_results`), so a client or
 skill fails over between them with little change. Two honest differences, by design:
 
-- `run_simulation` runs a composite **you already have in the workspace catalog**, by
-  its **fully-qualified id** (`<package>.composites.<name>`) — the Workbench model,
-  not an arbitrary submitted document.
+- `run_simulation` runs a composite **you already have in the workspace catalog** — by
+  its **short name** (`lotka-volterra`) or its fully-qualified id
+  (`<package>.composites.<name>`), the Workbench model, not an arbitrary submitted
+  document. `list_composites` shows both forms.
 - Every run is **local and anonymous**.
 
 ---
@@ -144,6 +157,53 @@ textbook cycle.
 
 A hosted sandbox with no server uses the headless library path instead — see
 [Using viva in chat](using-in-chat.md).
+
+---
+
+## Running in Claude Science
+
+The local path above runs on a machine Claude can reach. In Claude Science there are
+three ways to provide one.
+
+### On a connected machine (recommended)
+
+In a chat, open **Compute → Add compute**, run the printed command on the machine to
+register it, then connect it. From then on, say *"Run this on `<hostname>`"* and the
+skills — and the `viva-local` connector — execute against **that machine's own
+installs**, including editable dev checkouts and a live dashboard. Only files under
+**`~/claude-science`** are visible to the connected machine, which is why
+`vwb local init` defaults its tree there.
+
+### On this computer (quick private runs)
+
+Claude's **"Run code on this computer"** sandbox is for quick, private runs: an
+Apple-silicon Mac or 64-bit non-Arm Windows, your attached files only, no GPU, Python
+packages but no other websites. It **can't** use editable dev checkouts or host a local
+dashboard — for those, use a connected machine or Claude Code.
+
+### For institutions
+
+- **Team:** an Owner enables *Code execution on remote machines* under **Organization
+  settings → Claude Science**. Running on a user's own computer is on by default.
+- **Enterprise:** Owners enable local code execution, and connecting machines isn't
+  available to every organization yet.
+
+---
+
+## From local to public
+
+Develop and run locally, then promote the work:
+
+- **Publish to the hub** — `vwb sync`, or publish the workspace to
+  [vivaworkbench.org](https://vivaworkbench.org), for a read-only dashboard anyone can
+  open.
+- **Re-run on the hosted backend** — run the same composite on hosted compose-api
+  through the [`viva-mcp`](https://github.com/vivarium-collective/viva-mcp) connector.
+  Tie it to a **named environment declaration** so the hosted re-run resolves the same
+  dependencies as your local one and the results line up.
+- **Reach a remote lab machine's dashboard** — a connected lab machine serves its
+  dashboard on its **own** `localhost`. Reach it over an SSH tunnel —
+  `ssh -L 8765:localhost:<port> <machine>` — then open `http://localhost:8765/`.
 
 ---
 
