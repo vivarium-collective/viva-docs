@@ -113,4 +113,10 @@ run stream, `viva:explore` / `viva:viz` / `viva:discover` — open the workspace
     prototype exists; once it's surfaced in the plugin, the headless install step
     above becomes optional for runs.
 
-**Next:** [Quick start](quickstart.md) · [Skill reference](reference/skills.md)
+!!! tip "Running on your own machine instead?"
+    There is also a **local** connector — `viva-local`, a local MCP server over a
+    workspace backed by the Workbench, with no hosted backend and no internet. It's
+    the offline backup to the hosted connector above. See
+    **[Run Vivarium locally](run-locally.md)**.
+
+**Next:** [Quick start](quickstart.md) · [Run Vivarium locally](run-locally.md) · [Skill reference](reference/skills.md)
