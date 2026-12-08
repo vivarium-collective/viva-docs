@@ -98,21 +98,24 @@ Both the template scaffold and **`vwb local init`** ship a `.mcp.json` declaring
 `viva-local`, so in a fresh workspace you just **enable it when Claude Code prompts**
 (or via `/mcp`) — no manual registration.
 
-The connector exposes seven tools — the full run loop, **run → status → fetch**:
+The connector exposes nine tools — the full run loop, **run → status → fetch**:
 
 | Tool | What it does |
 |---|---|
 | `whoami` | Reports the backend (`local-workbench`), the workspace, and the Workbench version. |
 | `catalog` | Lists the modules installed in the workspace and the process classes they provide. |
-| `list_composites` | Lists the runnable composites, each with its full id **and** its short name. |
-| `run_simulation` | Runs a **named composite from the workspace catalog** (by short name or full id) and returns a run id. |
+| `list_composites` | Lists the runnable composites, each with its full id, its short name, and its declared **parameters** (types + defaults). |
+| `list_simulators` | Lists the installed process classes (the local reading of viva-mcp's `list_simulators`), each with its address and config parameters. |
+| `run_simulation` | Runs a **named composite from the workspace catalog** (by short name or full id), with optional `params` overrides (e.g. `{"alpha": 1.5}`), and returns a run id. |
+| `rerun` | Reruns a previous run, optionally changing `params` (merged over the recorded ones) or the step count. |
 | `simulation_status` | Polls a run to completion. |
 | `list_simulations` | Lists the workspace's runs. |
-| `fetch_results` | Returns a completed run's emitted observables plus a bounded, downsampled trajectory. |
+| `fetch_results` | Returns a completed run's emitted observables, its figure, and a bounded, downsampled trajectory. |
 
 The tool names mirror the hosted connector where the semantics match (`whoami`,
-`catalog`, `run_simulation`, `simulation_status`, `fetch_results`), so a client or
-skill fails over between them with little change. Two honest differences, by design:
+`catalog`, `list_simulators`, `run_simulation`, `simulation_status`, `fetch_results`),
+so a client or skill fails over between them with little change. `list_composites` and
+`rerun` are local extras. Two honest differences, by design:
 
 - `run_simulation` runs a composite **you already have in the workspace catalog** — by
   its **short name** (`lotka-volterra`) or its fully-qualified id
