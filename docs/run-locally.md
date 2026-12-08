@@ -65,6 +65,8 @@ into your global environment.
 | `--pypi` | Install the published release from **PyPI** instead of from git. Needs no git host, so it works in a restricted sandbox (e.g. Claude's *Run code on this computer*). Pins the running version; mutually exclusive with `--dev`. Requires `vivarium-workbench` ≥ 0.6.16. |
 | `--ref <ref>` | The git ref/tag the pinned (git) install resolves (default `main`); ignored under `--pypi`. |
 | `--python <ver>` | Python version for the venv (e.g. `3.12`); defaults to uv's choice. |
+| `--with <modules>` | Also install curated simulator engines — comma-separated keys or dist names, or `all`. PyPI-only, so it works in any mode including the sandbox. See [Add simulator engines](#add-simulator-engines). Requires `vivarium-workbench` ≥ 0.6.18. |
+| `--list-modules` | Print the curated simulator engines installable with `--with`, then exit. |
 | `--vivaapi` | Also install the viva-api (SMS) backend extra. |
 | `--no-smoke` | Skip the final smoke check. |
 | `--dry-run` | Print the plan and stop. |
@@ -98,14 +100,15 @@ Both the template scaffold and **`vwb local init`** ship a `.mcp.json` declaring
 `viva-local`, so in a fresh workspace you just **enable it when Claude Code prompts**
 (or via `/mcp`) — no manual registration.
 
-The connector exposes nine tools — the full run loop, **run → status → fetch**:
+The connector exposes ten tools — the full run loop, **run → status → fetch**:
 
 | Tool | What it does |
 |---|---|
 | `whoami` | Reports the backend (`local-workbench`), the workspace, and the Workbench version. |
-| `catalog` | Lists the modules installed in the workspace and the process classes they provide. |
+| `catalog` | Lists the modules installed in the workspace, the process classes they provide, and (`installable`) the curated engines you can add with `install_module`. |
 | `list_composites` | Lists the runnable composites, each with its full id, its short name, and its declared **parameters** (types + defaults). |
 | `list_simulators` | Lists the installed process classes (the local reading of viva-mcp's `list_simulators`), each with its address and config parameters. |
+| `install_module` | Installs a **curated** simulator engine (PyPI-only, so it works in a sandbox) into the running workspace environment. Gated to the known set, so it can't install an arbitrary package. See [Add simulator engines](#add-simulator-engines). |
 | `run_simulation` | Runs a **named composite from the workspace catalog** (by short name or full id), with optional `params` overrides (e.g. `{"alpha": 1.5}`), and returns a run id. |
 | `rerun` | Reruns a previous run, optionally changing `params` (merged over the recorded ones) or the step count. |
 | `simulation_status` | Polls a run to completion. |
@@ -114,14 +117,54 @@ The connector exposes nine tools — the full run loop, **run → status → fet
 
 The tool names mirror the hosted connector where the semantics match (`whoami`,
 `catalog`, `list_simulators`, `run_simulation`, `simulation_status`, `fetch_results`),
-so a client or skill fails over between them with little change. `list_composites` and
-`rerun` are local extras. Two honest differences, by design:
+so a client or skill fails over between them with little change. `list_composites`,
+`rerun` and `install_module` are local extras. Two honest differences, by design:
 
 - `run_simulation` runs a composite **you already have in the workspace catalog** — by
   its **short name** (`lotka-volterra`) or its fully-qualified id
   (`<package>.composites.<name>`), the Workbench model, not an arbitrary submitted
   document. `list_composites` shows both forms.
 - Every run is **local and anonymous**.
+
+---
+
+## Add simulator engines
+
+The starter workspace ships one toy composite. To model something real you add a
+**simulator engine** — an ODE/SBML solver, a physics engine, a cellular-Potts model.
+A curated set is verified to install from **PyPI alone**, so it works even in the
+sandbox (where the git-based `viva:catalog` install can't reach a repo):
+
+| Key | Package | Domain |
+|---|---|---|
+| `tellurium` | `viva-tellurium` | ODE / SBML simulation (libRoadRunner) |
+| `munk` | `viva-munk` | 2D rigid-body physics |
+| `cpm` | `viva-cpm` | Cellular Potts model |
+| `spatio-flux` | `spatio-flux` | spatial dynamic FBA with diffusing particles |
+
+Two ways to add them:
+
+```bash
+# at setup — fold them into the bootstrap venv (any install mode, sandbox included)
+vivarium-workbench local init --pypi --with cpm,munk
+vivarium-workbench local init --list-modules      # see the set
+
+# mid-session — have Claude install one through the connector
+# (the install_module tool; gated to exactly the curated set)
+```
+
+Installing an engine makes its processes and composites **importable and
+composable** — wrap or compose them with the `/viva:model` skill. A class shows up
+in `list_simulators` once a composite in your workspace imports its package: the
+registry reflects your workspace's own model, so installing alone doesn't add rows to
+a bare starter.
+
+!!! note "Why only a curated set"
+    These packages resolve from PyPI with no git host and no native toolchain, so
+    they're safe in a locked-down sandbox. Engines that need a git checkout or a
+    system binary (`viva-cobra`, `viva-smoldyn`, `viva-fenics`, the Julia-backed
+    solvers) aren't in the `--with` / `install_module` set — install those from a
+    machine with full network access via the `viva:catalog` skill.
 
 ---
 
