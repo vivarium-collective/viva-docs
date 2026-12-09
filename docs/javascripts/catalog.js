@@ -6,6 +6,11 @@
 // artifacts (GitHub topics alone are too sparse to filter by). Data source is
 // configured on #cat-root via data- attributes; a committed snapshot is the
 // offline / fetch-failure fallback so the page is never blank.
+//
+// The Plugins section (a separate .plg-grid of statically-generated cards) is
+// likewise upgraded to live data when #cat-root carries data-plugins-live: the
+// published plugins.json is fetched and the grid re-rendered, falling back to
+// the committed static cards if the fetch fails or the feed isn't up yet.
 
 (function () {
   "use strict";
@@ -289,6 +294,65 @@
     apply();
   }
 
+  // ----- Plugins section: live hydration of the static .plg-grid -----
+  function repoName(url) {
+    var parts = String(url || "").replace(/\/+$/, "").split("/");
+    return parts[parts.length - 1] || String(url || "");
+  }
+
+  function pluginCardFor(p) {
+    var tags = p.tags || [];
+    var tagHtml = tags.map(function (t) { return '<span class="cat-tag">' + esc(t) + "</span>"; }).join("");
+    var adds = p.adds || [];
+    var addsHtml = adds.length
+      ? '<div class="plg-adds"><span class="plg-lab">Adds</span><ul>' +
+        adds.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul></div>"
+      : "";
+    var reqs = p.requires || [];
+    var reqHtml = reqs.length
+      ? '<div class="plg-requires"><span class="plg-lab">Requires</span>' +
+        reqs.map(function (c) { return '<code class="plg-cap">' + esc(c) + "</code>"; }).join("") + "</div>"
+      : "";
+    var pip = p.pip || p.package || "";
+    var enable = '<div class="cat-card-foot plg-enable"><span class="plg-lab">Enable</span>' +
+      (pip ? '<code class="plg-cmd">pip install ' + esc(pip) + "</code>" : "") +
+      '<code class="plg-cmd">plugins: [' + esc(p.name) +
+      ']  <span class="plg-cmd-note"># in workspace.yaml</span></code></div>';
+    return el(
+      '<div class="cat-card plg-card" data-tags="' + esc(tags.join(" ")) + '">' +
+        '<div class="cat-card-head"><h3>' + esc(p.display_name || p.name) + "</h3>" +
+        '<a class="cat-repo" href="' + esc(p.repo || "") + '" target="_blank" rel="noopener">' +
+        esc(repoName(p.repo)) + " &#8599;</a></div>" +
+        '<p class="cat-desc">' + (esc(p.description) || "<em>No description.</em>") + "</p>" +
+        (tagHtml ? '<div class="cat-tags">' + tagHtml + "</div>" : "") +
+        addsHtml + reqHtml + enable +
+      "</div>"
+    );
+  }
+
+  function loadPlugins() {
+    var grid = document.querySelector(".plg-grid");
+    if (!grid) return;                       // no plugins section on this page
+    var root = document.getElementById("cat-root");
+    var url = root && root.getAttribute("data-plugins-live");
+    if (!url) return;                        // not configured → keep static cards
+    fetch(url, { cache: "no-cache" })
+      .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+      .then(function (data) {
+        var plugins = (Array.isArray(data) ? data : data.plugins || [])
+          .filter(function (p) { return p && typeof p === "object" && p.name; });
+        if (!plugins.length) return;         // empty/garbage feed → keep static cards
+        plugins.sort(function (a, b) {
+          return String(a.display_name || a.name).toLowerCase() <
+            String(b.display_name || b.name).toLowerCase() ? -1 : 1;
+        });
+        grid.innerHTML = "";
+        plugins.forEach(function (p) { grid.appendChild(pluginCardFor(p)); });
+        grid.setAttribute("data-live", "1");
+      })
+      .catch(function () { /* keep the committed static cards as the fallback */ });
+  }
+
   function fail(root, msg, home) {
     root.innerHTML = '<div class="cat-error"><p>' + esc(msg) +
       '</p><p>Browse the registry on <a href="' + esc(home) + '" target="_blank" rel="noopener">GitHub</a>.</p></div>';
@@ -310,6 +374,7 @@
       .catch(function () { return fallback ? tryUrl(fallback) : Promise.reject(); })
       .then(function (index) { render(root, index); })
       .catch(function () { fail(root, "Could not load the module catalog right now.", home); });
+    loadPlugins();   // independent: hydrates the Plugins section if configured
   }
 
   if (typeof document$ !== "undefined" && document$.subscribe) document$.subscribe(load);

@@ -27,6 +27,7 @@ This page is **live**: it reads the authoritative ecosystem ledger published by 
      class="cat-root"
      data-live="https://vivarium-collective.github.io/viva-catalog/ecosystem-index.json"
      data-fallback="../catalog-data.json"
+     data-plugins-live="https://vivarium-collective.github.io/viva-catalog/plugins.json"
      data-home="https://github.com/vivarium-collective/viva-catalog">
   <p class="cat-loading">Loading the ecosystem ledger…</p>
 </div>

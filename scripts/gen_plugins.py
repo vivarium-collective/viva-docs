@@ -14,6 +14,11 @@ static cards and writes them into ``docs/catalog.md``, between the markers
 so the generated markdown is committed (like ``catalog-data.json`` is). Re-run it
 whenever ``plugins.json`` changes; nothing else on the page is touched.
 
+The committed cards also serve as the **offline / pre-publish fallback**: when
+``viva-catalog`` publishes ``plugins.json`` to gh-pages, ``catalog.js`` fetches it
+and re-renders the ``.plg-grid`` live (see ``data-plugins-live`` on ``#cat-root``),
+degrading to these static cards if the fetch fails.
+
 Source of the plugin list, in priority order:
   1. ``--plugins-json PATH``           — read a plugins.json file directly
   2. ``viva_superpowers.catalog.load_plugins()`` if importable (authoritative)
