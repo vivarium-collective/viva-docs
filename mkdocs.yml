@@ -114,6 +114,7 @@ nav:
   - Home: index.md
   - Get started:
       - start-here.md
+      - Use Vivarium in Claude: use-with-claude.md
       - quickstart.md
       - Using viva in chat: using-in-chat.md
       - Run Vivarium locally: run-locally.md

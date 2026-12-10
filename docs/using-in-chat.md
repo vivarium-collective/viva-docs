@@ -24,6 +24,12 @@ load, but **what they can reach while they run**.
     Workbench CLI (`vwb run`, `vivarium-workbench-publish`) instead of the server,
     then publish the result as an artifact.
 
+!!! tip "New: the viva-local connector"
+    The plugin now bundles **viva-local**, a local MCP connector that runs
+    composites, studies and the discovery loop on workspace files with no server.
+    With it, running, rerunning, browsing studies and installing curated simulators
+    work in a plain chat too. Shortest path: [Use Vivarium in Claude](use-with-claude.md).
+
 ## Install
 
 The plugin installs the same way on every surface. The plugin's name is **`viva`**
