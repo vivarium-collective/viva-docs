@@ -14,6 +14,7 @@ hide:
 
 <div class="viva-cta" markdown>
 [Start here](start-here.md){ .md-button .md-button--primary }
+[Use in Claude](use-with-claude.md){ .md-button }
 [Quick start](quickstart.md){ .md-button }
 [What is Vivarium?](foundations/what-is-viva-eco.md){ .md-button }
 <a class="md-button" href="viva-docs.pdf" download>&#8595; Download PDF</a>
