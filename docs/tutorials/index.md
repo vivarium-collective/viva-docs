@@ -20,15 +20,18 @@ tutorials prove it.
 and see the oscillation in your browser. The fastest way to know it works on your machine.
 </div>
 
-<div class="viva-card part-build" markdown>
-### :material-flask-outline: Turn a run into evidence
-*Coming next.* Wrap a question and a pass/fail bar around a run to get a graded verdict. For
-now, the end-to-end path is in the [worked example](../reference/worked-example.md).
+<div class="viva-card part-investigate" markdown>
+### :material-flask-outline: [Turn a run into a verdict](first-study.md)
+*10 minutes.* Wrap the demo run in a study with a pass/fail bar and read the graded,
+computed-not-asserted verdict. The smallest honest piece of the science spine.
 </div>
 
 </div>
 
 ## The bigger picture
+
+Want to see the range first? The [Examples & showcases](../reference/examples.md) gallery
+collects real public workspaces — whole-cell, spatial, immune, metabolic — you can read and run.
 
 A tutorial gets you moving; the chapters explain what you're moving through. After
 [your first run](first-run.md), the natural next reads are:
