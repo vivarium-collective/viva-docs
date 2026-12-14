@@ -123,6 +123,7 @@ nav:
       - foundations/what-is-viva-eco.md
       - foundations/core-concepts.md
       - foundations/the-stack.md
+      - foundations/the-discovery-cycle.md
   - Build & run models:
       - compute/index.md
       - compute/schema-types-state.md
@@ -146,6 +147,7 @@ nav:
       - Simulation methods: catalog/methods.md
   - Reference:
       - reference/index.md
+      - reference/viva-core.md
       - reference/skills.md
       - reference/http-api.md
       - reference/schemas.md
