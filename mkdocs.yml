@@ -118,6 +118,9 @@ nav:
       - quickstart.md
       - Using viva in chat: using-in-chat.md
       - Run Vivarium locally: run-locally.md
+  - Tutorials:
+      - tutorials/index.md
+      - tutorials/first-run.md
   - Foundations:
       - foundations/index.md
       - foundations/what-is-viva-eco.md
