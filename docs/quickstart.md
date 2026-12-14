@@ -63,9 +63,11 @@ add them). The template works standalone — **no plugin or Claude Code required
 !!! note "Adding to an existing project"
     If you're adding the Workbench to an *existing* process-bigraph project instead of
     scaffolding, ensure the repo root has a valid `workspace.yaml` and
-    `uv pip install vivarium-workbench` into its venv. (During beta it may not be on PyPI —
-    install editable from a clone of `vivarium-collective/vivarium-workbench` if the PyPI
-    install fails.)
+    `uv pip install vivarium-workbench` into its venv. The Workbench is published on
+    **PyPI** (`vivarium-workbench`), so that install resolves the whole stack; for a
+    one-command bootstrap of a fresh workspace + venv, use
+    `uvx vivarium-workbench local init` instead (see the
+    [install reference](reference/install-and-deploy.md)).
 
 ---
 
