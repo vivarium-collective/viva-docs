@@ -121,6 +121,7 @@ nav:
   - Tutorials:
       - tutorials/index.md
       - tutorials/first-run.md
+      - tutorials/first-study.md
   - Foundations:
       - foundations/index.md
       - foundations/what-is-viva-eco.md
@@ -160,5 +161,6 @@ nav:
       - reference/schemas.md
       - reference/install-and-deploy.md
       - reference/worked-example.md
+      - reference/examples.md
       - reference/glossary.md
       - Tags: tags.md
