@@ -62,7 +62,7 @@ Try one of these. Claude picks a model, runs it, and charts what comes back.
 | See what's available | `list_composites`, `list_simulators`, `catalog` | Composites with their parameters; installed and installable simulators |
 | Add a simulator | `install_module`, `viva:model` | A new process in your workspace (persist installs: see below) |
 | Work with studies | `list_studies`, `study_detail`, `run_study`, `study_results` | Verdicts with their source and age, graded tests, run series |
-| Push an investigation forward | `discovery_status`, `discovery_next`, `discovery_apply` | The next open questions, filled through the engine's honesty gates |
+| Push an investigation forward | `discovery_status`, `discovery_next`, `discovery_apply`, `discovery_drive` | The next open questions, filled through the engine's honesty gates |
 | Share results | `vwb publish-runner`, `vivarium-workbench-publish --relative`, `viva:runner` | A page others can open, including a live run queue |
 
 ## 4. Tips that save time
