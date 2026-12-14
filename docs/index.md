@@ -14,7 +14,7 @@ hide:
 
 <div class="viva-cta" markdown>
 [Start here](start-here.md){ .md-button .md-button--primary }
-[Use in Claude](use-with-claude.md){ .md-button }
+[Use in Claude](use-with-claude/index.md){ .md-button }
 [Quick start](quickstart.md){ .md-button }
 [What is Vivarium?](foundations/what-is-viva-eco.md){ .md-button }
 <a class="md-button" href="viva-docs.pdf" download>&#8595; Download PDF</a>
@@ -132,7 +132,7 @@ and **Claude Science** (claude.ai chats). Install it, then describe the model yo
 - *"Compare two parameterizations of my model as a gated study and publish a report."*
 
 In Claude Science the authoring and run skills work from the package-tool environment, so
-the work stays in the chat's notebook and export trail. See **[Using viva in chat](using-in-chat.md)**
+the work stays in the chat's notebook and export trail. See **[What runs where](use-with-claude/across-surfaces.md)**
 for the end-to-end workflow — or **[Run Vivarium locally](run-locally.md)** to run the whole stack
 on your own machine, offline, with a local connector.
 

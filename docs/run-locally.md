@@ -7,7 +7,7 @@ tags:
 ---
 # Run Vivarium locally
 
-[Using viva in chat](using-in-chat.md) drives the stack from a hosted Claude
+[What runs where](use-with-claude/across-surfaces.md) drives the stack from a hosted Claude
 session. This page is its local counterpart: the whole thing — the Workbench, the
 simulators, your editable checkouts — on **your own machine**, with an AI agent
 driving it over a **local connector**. No hosted backend, and after the first
@@ -22,7 +22,7 @@ install, no internet.
     - Keep a **backup** that still works when the hosted connector is unreachable.
 
     If none of those apply, the hosted connector is less setup — start with
-    [Using viva in chat](using-in-chat.md).
+    [What runs where](use-with-claude/across-surfaces.md).
 
 ---
 
@@ -213,7 +213,7 @@ textbook cycle.
   and watch the trajectory.
 
 A hosted sandbox with no server uses the headless library path instead — see
-[Using viva in chat](using-in-chat.md).
+[What runs where](use-with-claude/across-surfaces.md).
 
 ---
 
@@ -303,10 +303,10 @@ Develop and run locally, then promote the work:
 
 | | Setup | Runs on | Works offline |
 |---|---|---|---|
-| **Hosted connector** ([`viva-mcp`](using-in-chat.md)) | None — just install the plugin | A hosted cosimulation service | No |
+| **Hosted connector** ([`viva-mcp`](use-with-claude/claude-science.md)) | None — just install the plugin | A hosted cosimulation service | No |
 | **Local connector** (`viva-local`, this page) | `vwb local init`, then enable `viva-local` | Your machine, via the Workbench | **Yes** |
 | **Claude Code + live dashboard** | A workspace + `viva:workbench start` | Your machine, with the full interactive dashboard | Yes |
 
 ---
 
-**Next:** [Using viva in chat](using-in-chat.md) · [Install & deploy](reference/install-and-deploy.md) · [Workspaces & the Workbench](investigate/workspaces-and-workbench.md) · [Skill reference](reference/skills.md)
+**Next:** [What runs where](use-with-claude/across-surfaces.md) · [Install & deploy](reference/install-and-deploy.md) · [Workspaces & the Workbench](investigate/workspaces-and-workbench.md) · [Skill reference](reference/skills.md)

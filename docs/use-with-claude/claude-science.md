@@ -69,6 +69,30 @@ types — one schema-driven widget, not one viewer per model.
 3. In a conversation, ask Claude to run or inspect a composite; results and the inline viz
    appear in the thread.
 
+!!! note "In a plain claude.ai chat, `claude mcp add` does not apply"
+    `claude mcp add` is a **Claude Code** command. In a claude.ai **Chat** session you add the
+    connector through **Settings → Connectors** (step 1), not from the chat — and the local
+    `.mcp.json` that `local init` writes is read only by Claude Code, not by a chat session.
+
+## Pull a published workspace to extend it
+
+To build on published science rather than only read it, bring the workspace down and point a
+Workbench (or `viva-local`) at it:
+
+```bash
+vwb sync vivarium-collective/<repo>@main --dest <dir>   # e.g. viva-cpm-studies
+vivarium-workbench serve --workspace <dir>              # open it, or register viva-local there
+```
+
+`vwb sync` clones the published repo and builds its own environment. Two honest caveats:
+
+- **Pulling runs someone else's code.** Building or re-running a pulled composite executes that
+  repository's Python — inspect what it ships (its `composites/` and declared packages) before
+  you run it.
+- **Verdicts travel; evidence does not (yet).** A pulled study carries its `study.yaml` — the
+  question, the tests, the recorded verdict — but not its `runs.db` or rendered figures, so to
+  *see* the evidence you re-run the study locally.
+
 ## Using the hosted runtime today, without the connector
 
 Even before the Chat connector lands, the hosted compose-api is reachable:

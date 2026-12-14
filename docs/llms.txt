@@ -8,7 +8,7 @@ This is the documentation index for AI agents. Fetch the specific pages below fo
 
 - [Start here](https://vivarium-collective.github.io/viva-docs/start-here/): the four parts of the guide and the shortest route through each.
 - [Quick start](https://vivarium-collective.github.io/viva-docs/quickstart/): copy-pasteable path from nothing to a running Workbench; written to point an AI agent at.
-- [Using viva in chat (Claude Science)](https://vivarium-collective.github.io/viva-docs/using-in-chat/): which `viva:` skills run in a plain chat session vs. need Claude Code, and how to install the plugin on each surface.
+- [What runs where (chat vs Claude Code)](https://vivarium-collective.github.io/viva-docs/use-with-claude/across-surfaces/): which `viva:` skills run in a plain chat session vs. need Claude Code, and how to install the plugin on each surface.
 
 ## Foundations
 
