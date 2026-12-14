@@ -1,10 +1,10 @@
 ---
-title: Using viva in chat
+title: What runs where
 tags:
   - getting-started
   - agents
 ---
-# Using viva in chat (Claude Science)
+# What runs where (chat vs Claude Code)
 
 The `viva:` skills ship as a Claude plugin, so they load anywhere the Claude app
 runs a plugin — including a plain **chat** session and **Claude Science** — not
@@ -14,7 +14,7 @@ load, but **what they can reach while they run**.
 !!! abstract "The one rule"
     Most skills are a *thin client* over a **running Workbench server** (they read
     the server URL from `.pbg/server/server-info` and call the
-    [HTTP API](reference/http-api.md)). A plain chat session has no long-lived
+    [HTTP API](../reference/http-api.md)). A plain chat session has no long-lived
     local process to host that server and its live dashboard, so **reading or
     driving the live dashboard needs Claude Code**. But the core loop still runs in
     chat: the reasoning-and-authoring skills work directly on the workspace files,
@@ -28,7 +28,7 @@ load, but **what they can reach while they run**.
     The plugin now bundles **viva-local**, a local MCP connector that runs
     composites, studies and the discovery loop on workspace files with no server.
     With it, running, rerunning, browsing studies and installing curated simulators
-    work in a plain chat too. Shortest path: [Use Vivarium in Claude](use-with-claude.md).
+    work in a plain chat too. Shortest path: [Use with Claude](index.md).
 
 ## Install
 
@@ -63,7 +63,7 @@ orientation — just mention Vivarium, process-bigraph, or a composite, or invok
     chat: it runs through the connector's `discovery_status` / `discovery_next` /
     `discovery_apply` / `discovery_drive` **tools** (exposed by viva-local and
     viva-mcp), which track state in plain workspace files with no dashboard. See
-    [Use Vivarium in Claude](use-with-claude.md) and the
+    [Use with Claude](index.md) and the
     [discovery-loop section](https://github.com/vivarium-collective/vivarium-workbench/blob/main/docs/claude-science.md#c-the-discovery-loop--engine-guided-and-honest).
     So: discovery is available in chat via the connector tools; the `viva:discover`
     skill is the Claude-Code-plus-Workbench convenience wrapper over them.
@@ -134,6 +134,6 @@ run stream, `viva:explore` / `viva:viz` / `viva:discover` — open the workspace
     There is also a **local** connector — `viva-local`, a local MCP server over a
     workspace backed by the Workbench, with no hosted backend and no internet. It's
     the offline backup to the hosted connector above. See
-    **[Run Vivarium locally](run-locally.md)**.
+    **[Run Vivarium locally](../run-locally.md)**.
 
-**Next:** [Quick start](quickstart.md) · [Run Vivarium locally](run-locally.md) · [Skill reference](reference/skills.md)
+**Next:** [Quick start](../quickstart.md) · [Run Vivarium locally](../run-locally.md) · [Skill reference](../reference/skills.md)

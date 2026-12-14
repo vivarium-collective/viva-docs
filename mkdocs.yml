@@ -114,9 +114,7 @@ nav:
   - Home: index.md
   - Get started:
       - start-here.md
-      - Use Vivarium in Claude: use-with-claude.md
       - quickstart.md
-      - Using viva in chat: using-in-chat.md
       - Run Vivarium locally: run-locally.md
   - Tutorials:
       - tutorials/index.md
@@ -151,6 +149,7 @@ nav:
       - Simulation methods: catalog/methods.md
   - Use with Claude:
       - use-with-claude/index.md
+      - use-with-claude/across-surfaces.md
       - use-with-claude/claude-science.md
       - use-with-claude/the-hub.md
   - Reference:
