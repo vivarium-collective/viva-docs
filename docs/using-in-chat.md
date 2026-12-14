@@ -54,8 +54,19 @@ orientation — just mention Vivarium, process-bigraph, or a composite, or invok
 | `viva:orient`, `viva:reason` | **Yes** — guidance and content generation are pure reasoning | Yes |
 | `viva:study`, `viva:run`, `viva:report`, `viva:model-build` | **Yes, headless** — the no-server library path: install viva as a library, operate on the workspace files, execute with `vwb run`, and render a static report with `vivarium-workbench-publish`, published as an artifact. No live dashboard. | **Full** — plus the live dashboard |
 | `viva:model`, `viva:tests`, `viva:harden`, `viva:consolidate` | **Authoring** — wrap a tool into a repo, author/edit tests, findings, and verdicts as files. Running and grading go through the execution skills above (headless) or the Workbench. | **Full** |
-| `viva:explore`, `viva:catalog`, `viva:viz`, `viva:investigate`, `viva:discover` | **Needs the Workbench** — these read or drive live dashboard/API state | **Full** |
+| `viva:explore`, `viva:catalog`, `viva:viz`, `viva:investigate`, `viva:discover` | **Needs the Workbench** — these *skills* read or drive live dashboard/API state | **Full** |
 | `viva:workbench`, `viva:remote-run`, `viva:benchmark`, `viva:init`, `viva:suggest` | **No** — Claude Code-only (see below) | Yes |
+
+!!! note "Discovery in plain chat — the *tools* vs. the *skill*"
+    The row above is about the `viva:discover` **skill**, which drives the live
+    Workbench UI. The **discovery loop itself** does *not* need a server in plain
+    chat: it runs through the connector's `discovery_status` / `discovery_next` /
+    `discovery_apply` / `discovery_drive` **tools** (exposed by viva-local and
+    viva-mcp), which track state in plain workspace files with no dashboard. See
+    [Use Vivarium in Claude](use-with-claude.md) and the
+    [discovery-loop section](https://github.com/vivarium-collective/vivarium-workbench/blob/main/docs/claude-science.md#c-the-discovery-loop--engine-guided-and-honest).
+    So: discovery is available in chat via the connector tools; the `viva:discover`
+    skill is the Claude-Code-plus-Workbench convenience wrapper over them.
 
 ### Why the last row is Claude Code-only
 
