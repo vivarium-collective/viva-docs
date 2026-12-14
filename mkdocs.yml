@@ -145,6 +145,10 @@ nav:
       - catalog.md
       - Ecosystem map: catalog/map.md
       - Simulation methods: catalog/methods.md
+  - Use with Claude:
+      - use-with-claude/index.md
+      - use-with-claude/claude-science.md
+      - use-with-claude/the-hub.md
   - Reference:
       - reference/index.md
       - reference/viva-core.md
