@@ -6,51 +6,48 @@ tags:
 
 # The stack
 
-Vivarium is a small stack of packages in a strict dependency order. Each layer builds on the
-ones below it and never the reverse — the lower layers by direct import, and the AI layer
+Vivarium is a set of packages in a strict dependency order. Each layer builds on the ones
+below it and never the reverse — the lower layers by direct import, and the AI layer
 (`viva-superpowers`) by calling the Workbench over HTTP rather than importing it. That
-acyclicity *is* the separation of concerns — and it is why you can swap the AI layer without
-touching the engine, or run the engine with no dashboard at all. `process-bigraph` is a
-*composition protocol*: rather than unifying models into one representation the way standards
-like SBML or CellML do, it standardizes how independently-built models connect, share state,
-and are orchestrated in time.
+acyclicity *is* the separation of concerns — and it is why you can swap a front end without
+touching the engine, run the engine with no dashboard at all, or reuse the science layer
+from a different front end. `process-bigraph` is a *composition protocol*: rather than
+unifying models into one representation the way standards like SBML or CellML do, it
+standardizes how independently-built models connect, share state, and are orchestrated in
+time.
+
+The ecosystem began as four layers and has since factored into a few more — the same
+architecture, just with the reusable middle pulled out so one core can serve many front
+ends (see [Two extractions](#two-extractions-why-more-than-four-packages) below). Read it as
+three bands:
 
 <div class="viva-stack" markdown>
 
 <div class="layer" markdown>
-**5 · `viva-superpowers`** — the `/viva-*` Claude Code skills. Scaffolds workspaces, wraps
-simulators, and authors / hardens / drives studies and investigations by calling the
-Workbench and the engine over HTTP. **All AI in the ecosystem lives here.**
+**Front ends** — `viva-superpowers` (the `/viva-*` Claude Code skills; **all AI in the
+ecosystem lives here**) and `viva-mcp` (a thin, stateless MCP connector that exposes the
+hosted runtime to Claude.ai Chat / Claude Science). Swappable: neither is needed to run the
+engine.
 </div>
 
 <div class="layer" markdown>
-**4 · `vivarium-workbench`** — the dashboard server + the investigation-as-composite
-substrate. A FastAPI app that exposes the HTTP API, renders the study / investigation UI,
-runs composites, publishes read-only snapshots, and commits every change to git. Embeds the
-`bigraph-loom` state-tree explorer. **Contains no AI.**
+**The server** — `vivarium-workbench`: a FastAPI app that serves the HTTP API, renders the
+study/investigation UI, runs composites, and commits every change to git. The core server is
+**AI-free** (an optional `[chat]` extra adds an opt-in in-app assistant).
 </div>
 
 <div class="layer" markdown>
-**3 · `discovery-engine`** — the investigation / study framework and the discovery cycle.
-The code-computed study evaluator (verdict · readiness · epistemic debts), the deterministic
-**rigor scorecard**, the report linter, the argument / knowledge / narrative projections, and
-the project → frontier → opportunity cycle that turns a set of studies into "what to ask
-next" ([interactive cycle map](https://vivarium-collective.github.io/discovery-engine/cycle-map.html)).
-This is the **science** layer — pure, deterministic, and AI-free (an agent *drives* it;
-it never contains one). *(Extracted from `viva-superpowers` so the framework stands on its own.)*
+**The science layer** — `viva-core` (the domain core: reading and computing over a
+workspace's composites, runs, studies and investigations), `viva-discovery-engine` (the
+study/investigation framework + the discovery cycle — audit, evaluation, verdicts, rigor),
+and `viva-workspace` (workspace layout + paths). Importable with no server.
 </div>
 
 <div class="layer" markdown>
-**2 · `process-bigraph`** — the engine + the composite / process / step / template
-primitives. The `Composite` object, the tick scheduler, and per-process intervals. Runs are
-recorded by **`viva-emitters`** — the sqlite / parquet / xarray emitters plus the `RunReader`
-that reads a run's trajectories back for grading and visualization.
-</div>
-
-<div class="layer" markdown>
-**1 · `bigraph-schema`** — the type system beneath every store. Types, ports, schema
-resolution, and the store-write law (`apply`). The `Core` registry that everything above
-consults.
+**The framework** — `process-bigraph` (the engine: the `Composite` object, the tick
+scheduler, per-process intervals, templates, and the emitters that record state) on top of
+`bigraph-schema` (the type system: types, ports, schema resolution, and the store-write law
+`apply`; the `Core` registry everything above consults).
 </div>
 
 </div>
@@ -58,10 +55,9 @@ consults.
 One-line version:
 
 !!! quote ""
-    `bigraph-schema` (types) ⊂ `process-bigraph` (the engine + composite/template primitives,
-    with `viva-emitters` recording runs) ⊂ `discovery-engine` (the study/investigation
-    framework + discovery cycle) ⊂ `vivarium-workbench` (the dashboard server, embedding
-    `bigraph-loom`) ⊂ `viva-superpowers` (the `/viva-*` skills).
+    `bigraph-schema` (types) ⊂ `process-bigraph` (engine) ⊂ `viva-core` +
+    `viva-discovery-engine` (the science layer) ⊂ `vivarium-workbench` (the server) ⊂
+    `viva-superpowers` / `viva-mcp` (the front ends).
 
 ## Read it two ways
 
@@ -74,14 +70,31 @@ rolls back up into a verdict.
 
 ## What each layer gives you
 
-| Layer | You reach for it when… | Key objects |
+| Package | You reach for it when… | Key objects |
 |---|---|---|
 | **bigraph-schema** | you need a new data type, units, or to understand how deltas merge | `Core`, types, `apply`, `resolve` |
-| **process-bigraph** | you are writing or wiring a model | `Process`, `Step`, `Composite` |
-| **viva-emitters** | you are recording a run or reading its trajectories back | emitters (sqlite/parquet/xarray), `RunReader` |
-| **discovery-engine** | you need a study's verdict, rigor scorecard, or the "what to ask next" cycle | the evaluator, verdicts, rigor, report linter, the cycle |
+| **process-bigraph** | you are writing or wiring a model | `Process`, `Step`, `Composite`, templates, emitters |
+| **viva-core** | you are reading or computing over a workspace's composites / runs / studies from your own code | composite discovery, run/observable readers, study-spec + projection helpers |
+| **viva-discovery-engine** | you are grading a run, scoring rigor, or walking the discovery cycle | study audit · evaluation · verdict/status · rigor · the report linter · the cycle |
 | **vivarium-workbench** | you are running, browsing, or grading models in the UI/API | the server, `/api/*`, studies, report cards |
 | **viva-superpowers** | you are driving the platform with an AI agent | the `/viva-*` skills |
+| **viva-mcp** | you want the hosted runtime inside Claude.ai Chat | the MCP connector over compose-api |
+
+## Two extractions (why more than four packages)
+
+The architecture never changed; two reusable middles were pulled into their own packages so
+they could be shared:
+
+- **`viva-discovery-engine`** was extracted from `viva-superpowers`. The *engine* of science —
+  study audit, run evaluation, verdicts and status, the rigor scorecard, the report linter,
+  and the discovery cycle — is deterministic code, so it belongs below the AI layer where the
+  Workbench (and anyone) can import it. `viva-superpowers` kept only the skills and the
+  AI-facing helpers.
+- **`viva-core`** was extracted from `vivarium-workbench`. The *domain* logic — how you read
+  and compute over a workspace's composites, runs, studies and investigations — has no
+  dependence on FastAPI or a running server, so it became a plain library. The Workbench now
+  imports it; other front ends (eventually `viva-mcp`) can reuse the same core instead of
+  re-implementing it. That is the point of the split: **one core, many front ends.**
 
 ## The unifying idea
 
@@ -115,8 +128,11 @@ The ecosystem was renamed from **pbg** ("process-bigraph") to **viva**. The migr
 real but not complete, so you will see both:
 
 - Skills are `/viva-*`; the older `/pbg-*` command names are retired.
-- The plugin is distributed as `viva-superpowers` (with a `pbg_superpowers` import shim).
-- Python **import names are stable**: `import process_bigraph`, `import bigraph_schema`.
+- The plugin is distributed as `viva-superpowers` (with a `pbg_superpowers` import shim);
+  the discovery engine's distribution is `viva-discovery-engine`, imported as
+  `discovery_engine`.
+- Python **import names are stable**: `import process_bigraph`, `import bigraph_schema`,
+  `import viva_core`.
 - Still carrying the old prefix: the runtime control directory `.pbg/`, and the
   `pbg_<pkg>` / `pbg_superpowers` import shims. (Catalog install ids and their source repos
   are now `viva-*`; older workspaces still use a `pbg_<pkg>/` package.)

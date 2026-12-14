@@ -112,8 +112,12 @@ registers the workspace in the global catalog at `~/.pbg/workspaces.json`.
     the `$PBG_TEMPLATE` / `--template-source` override still reference the `pbg-template`
     name. Both point at the same scaffold.
 
-Because the Workbench is **not on PyPI during beta**, the scaffolded `pyproject.toml` pins it
-to a git source, so CI, Docker, and collaborators all resolve identically:
+The Workbench is **published on PyPI** (`vivarium-workbench`), so `uv pip install
+vivarium-workbench` — and `uvx vivarium-workbench local init` — resolve the full stack from
+PyPI. A scaffolded workspace may still pin the Workbench (and the framework packages that are
+distributed from git) to a **git source** in its `pyproject.toml`, so CI, Docker, and
+collaborators all resolve byte-identically; `local init --pypi` opts out and installs
+everything from PyPI only (handy in a PyPI-only sandbox):
 
 ```toml
 [project]

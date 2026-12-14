@@ -45,7 +45,12 @@ open epistemic debts.
 
 ## The stack
 
-Each layer imports the ones below it and never the reverse. Click through to any layer.
+Each layer imports the ones below it and never the reverse. These four are the pedagogical
+spine; between the engine and the server sits a reusable **science layer** — `viva-core` (the
+domain core) and `viva-discovery-engine` (the study/investigation engine + the discovery
+cycle) — and above the server sit swappable front ends (the `viva-superpowers` skills and the
+`viva-mcp` connector). The full set is in [The stack](foundations/the-stack.md). Click through
+to any layer.
 
 <div class="stacknav">
 <a class="stacknav-layer part-reference" href="investigate/working-with-agents/">
