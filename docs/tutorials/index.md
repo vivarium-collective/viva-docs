@@ -30,6 +30,85 @@ Prefer a terminal walkthrough with no code? See
 | 9 | [Composite to study](code/notebooks/09-composite-to-study.ipynb) | turn a model into auditable evidence; viz + test as Steps |
 | 10 | [Composite from the catalog](code/notebooks/10-composite-from-catalog.ipynb) | pull a ready-made composite, inspect, draw, run, visualize |
 
+## Run the notebooks locally
+
+Nothing needs a hosted backend — the notebooks run on your own machine. You need
+**Python ≥ 3.11**, and, for the bigraph-drawing cells in notebooks 5 and 10,
+[graphviz](https://graphviz.org) (the `dot` binary): `brew install graphviz`,
+`conda install -c conda-forge graphviz`, or `apt-get install graphviz`.
+
+=== "uv (recommended)"
+
+    [uv](https://docs.astral.sh/uv/) reads the repo's pinned lockfile, so you get the exact
+    versions CI ran. The extras are additive — sync only the ones a notebook needs:
+
+    ```bash
+    git clone https://github.com/vivarium-collective/viva-tutorials
+    cd viva-tutorials
+    uv sync                                                   # core notebooks (0–6)
+    # uv sync --extra recipes                                 # + simulator bridges (7–8)
+    # uv sync --extra recipes --extra studies                 # + the study workflow (9)
+    # uv sync --extra recipes --extra studies --extra catalog # + the ecosystem catalog (10)
+    uv run jupyter lab
+    ```
+
+=== "conda / miniforge"
+
+    Prefer conda? Install [miniforge](https://github.com/conda-forge/miniforge), then
+    create an environment and `pip install` the tutorials repo with the extras you want:
+
+    ```bash
+    conda create -n viva python=3.11 -y
+    conda activate viva
+    conda install -c conda-forge graphviz -y        # for the drawing cells (5, 10)
+
+    git clone https://github.com/vivarium-collective/viva-tutorials
+    cd viva-tutorials
+    pip install -e ".[recipes,studies,catalog]"     # drop any extras you don't need
+    jupyter lab
+    ```
+
+## Use Vivarium in your own script
+
+You don't need the tutorials repo to build models — the engine is on PyPI. Install it and
+run a composite from a plain `.py` file or a REPL:
+
+```bash
+pip install process-bigraph==1.11.2 bigraph-viz==2.0.3 matplotlib
+```
+
+```python
+from process_bigraph import allocate_core, Composite, process
+
+@process(inputs={"S": "float"}, outputs={"S": "float"})
+def decay(state, interval, *, rate: float = 0.1):
+    return {"S": -rate * state["S"] * interval}      # additive delta on S
+
+core = allocate_core()
+core.register_link("decay", decay)
+
+sim = Composite({"state": {
+    "S": 10.0,
+    "decay": {
+        "_type": "process",
+        "address": "local:decay",
+        "config": {"rate": 0.3},
+        "interval": 1.0,
+        "inputs":  {"S": ["S"]},
+        "outputs": {"S": ["S"]},
+    },
+}}, core=core)
+
+sim.run(10.0)
+print(sim.state["S"])     # S has decayed from 10.0 toward 0
+```
+
+That is [notebook 0](code/notebooks/00-hello-vivarium.ipynb) as a standalone script — every
+tutorial's code runs the same way outside Jupyter. Working on the framework itself? Clone
+[`process-bigraph`](https://github.com/vivarium-collective/process-bigraph) or
+[`bigraph-schema`](https://github.com/vivarium-collective/bigraph-schema) and
+`pip install -e .` for an editable checkout.
+
 ## The bigger picture
 
 Want to see the range first? The [Examples & showcases](../reference/examples.md) gallery
