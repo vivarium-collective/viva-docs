@@ -125,11 +125,11 @@ nav:
   - Get started:
       - start-here.md
       - quickstart.md
+      - Run your first model: tutorials/first-run.md
+      - Turn a run into a verdict: tutorials/first-study.md
       - Run Vivarium locally: run-locally.md
   - Tutorials:
       - tutorials/index.md
-      - tutorials/first-run.md
-      - tutorials/first-study.md
       - Code tutorials (notebooks):
           - tutorials/code/notebooks/00-hello-vivarium.ipynb
           - tutorials/code/notebooks/01-schema-and-state.ipynb
