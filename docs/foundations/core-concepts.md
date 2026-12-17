@@ -255,7 +255,7 @@ All of this lives in a **Workspace**: the git repository that *is* the model. It
 documents — composites, studies, investigations — and their commit history are the
 versioned substrate the Workbench serves and every write lands in.
 
-Each of these gets a full chapter in [Investigate](../investigate/studies.md).
+Each of these gets a full chapter in [Run studies](../investigate/studies.md).
 
 ---
 

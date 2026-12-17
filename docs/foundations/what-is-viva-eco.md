@@ -106,7 +106,7 @@ a claim — is a transformation an agent can apply and a human can verify.
 ## Who this guide is for
 
 - **Modelers** who want to build a multiscale model without paying the rebuild tax →
-  start with [Core concepts](core-concepts.md), then [Build & run models](../compute/processes-and-steps.md).
+  start with [Core concepts](core-concepts.md), then [Build models](../compute/processes-and-steps.md).
 - **Scientists** who want reproducible, inspectable computational evidence → head to
   [Studies](../investigate/studies.md) and [Investigations](../investigate/investigations.md).
 - **Tool builders and agent authors** driving the platform programmatically → see

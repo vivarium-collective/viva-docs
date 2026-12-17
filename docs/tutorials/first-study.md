@@ -103,4 +103,4 @@ an **investigation** — an argument several studies build together.
   (provenance, controls, held-out grading, the rigor scorecard).
 - **[A worked example](../reference/worked-example.md)** — the same arc, end to end, on a
   cell-growth model.
-- **[Use with Claude](../use-with-claude/index.md)** — hand the whole loop to an agent.
+- **[Work with agents](../use-with-claude/index.md)** — hand the whole loop to an agent.

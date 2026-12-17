@@ -28,7 +28,7 @@ load, but **what they can reach while they run**.
     The plugin now bundles **viva-local**, a local MCP connector that runs
     composites, studies and the discovery loop on workspace files with no server.
     With it, running, rerunning, browsing studies and installing curated simulators
-    work in a plain chat too. Shortest path: [Use with Claude](index.md).
+    work in a plain chat too. Shortest path: [Work with agents](index.md).
 
 ## Install
 
@@ -63,7 +63,7 @@ orientation — just mention Vivarium, process-bigraph, or a composite, or invok
     chat: it runs through the connector's `discovery_status` / `discovery_next` /
     `discovery_apply` / `discovery_drive` **tools** (exposed by viva-local and
     viva-mcp), which track state in plain workspace files with no dashboard. See
-    [Use with Claude](index.md) and the
+    [Work with agents](index.md) and the
     [discovery-loop section](https://github.com/vivarium-collective/vivarium-workbench/blob/main/docs/claude-science.md#c-the-discovery-loop--engine-guided-and-honest).
     So: discovery is available in chat via the connector tools; the `viva:discover`
     skill is the Claude-Code-plus-Workbench convenience wrapper over them.

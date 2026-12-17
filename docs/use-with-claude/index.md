@@ -1,34 +1,23 @@
 ---
-title: Use with Claude
+title: Work with agents
 tags:
   - getting-started
   - agents
 ---
 
-# Use with Claude
+# Work with agents
 
 Ask Claude to simulate a biological system in plain words and get a real run back — as a chart
 in the chat, or a graded study in a workspace. Vivarium runs fine on its own (you never need an
-AI), but it was built so an assistant can drive it. There are two ways to do that, and they
-differ in **where the work runs** and **how Claude reaches it**.
+AI), but it was built so an assistant can drive it. There are two ways to connect it, differing
+in **where the work runs** and **how Claude reaches it**:
 
-<div class="viva-grid" markdown>
-
-<div class="viva-card part-reference" markdown>
-### :material-laptop: Claude Code (local)
-Runs on **your machine**, against **your** workbench and files — the `viva:` skills + a local
-MCP (`viva-local`): editable installs, a localhost dashboard, full read/write. The richest
-experience, and it works **today**.
-</div>
-
-<div class="viva-card part-reference" markdown>
-### :material-cloud: Claude Science / chat (hosted)
-**claude.ai Chat.** The channel in is a **hosted MCP connector** (`viva-mcp`) over the hosted
-runtime (compose-api), plus in-conversation visualizations. One-click, nothing installed — it
-depends on the hosted deploy ([status](claude-science.md)).
-</div>
-
-</div>
+- **Claude Code (local)** — runs on **your machine**, against **your** workbench and files: the
+  `viva:` skills + a local MCP (`viva-local`), editable installs, a localhost dashboard, full
+  read/write. The richest experience, and it works **today**.
+- **Claude Science / chat (hosted)** — claude.ai chat reaches a **hosted MCP connector**
+  (`viva-mcp`) over the hosted runtime (compose-api), with in-conversation visualizations.
+  One-click, nothing installed — it depends on the hosted deploy ([status](claude-science.md)).
 
 ### Two MCP surfaces, two backends — don't conflate them
 

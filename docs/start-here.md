@@ -4,10 +4,9 @@ title: Start here
 
 # Start here
 
-This guide is organized into four parts — [Foundations](foundations/index.md),
-[Build & run models](compute/index.md), [Investigate](investigate/index.md), and
-[Reference](reference/index.md). You don't have to read them in order. Pick the path that
-matches what you're trying to do; each is a short, numbered route through the chapters that
+Pick the path that matches what you're trying to do — [Build models](compute/index.md),
+[Run studies](investigate/index.md), or [Work with agents](use-with-claude/index.md). You
+don't have to read them in order; each is a short, numbered route through the chapters that
 matter for it.
 
 !!! tip "Two things almost everything assumes"
@@ -33,34 +32,11 @@ Before any path, read these three — they're short and everything else builds o
 
 *You want to wrap simulators as processes and run a composite.*
 
-<div class="viva-grid" markdown>
-
-<div class="viva-card part-build" markdown>
-### 1. [Types & state](compute/schema-types-state.md)
-How state is typed and how deltas merge.
-</div>
-
-<div class="viva-card part-build" markdown>
-### 2. [Processes & Steps](compute/processes-and-steps.md)
-Write the two kinds of edge.
-</div>
-
-<div class="viva-card part-build" markdown>
-### 3. [Compose & run](compute/composites-and-wiring.md)
-Assemble, wire, and run a composite.
-</div>
-
-<div class="viva-card part-build" markdown>
-### 4. [Get data out](compute/emitters.md)
-Record the run into a durable store.
-</div>
-
-<div class="viva-card part-build" markdown>
-### 5. [Design interface-first](compute/templates-and-draft-processes.md)
-Sketch an interface before the mechanism.
-</div>
-
-</div>
+1. [**Types & state**](compute/schema-types-state.md) — how state is typed and how deltas merge.
+2. [**Processes & Steps**](compute/processes-and-steps.md) — write the two kinds of edge.
+3. [**Compose & run**](compute/composites-and-wiring.md) — assemble, wire, and run a composite.
+4. [**Get data out**](compute/emitters.md) — record the run into a durable store.
+5. [**Design interface-first**](compute/templates-and-draft-processes.md) — sketch an interface before the mechanism.
 
 **Then:** run it in the UI via [Workspaces & the Workbench](investigate/workspaces-and-workbench.md).
 
@@ -70,34 +46,11 @@ Sketch an interface before the mechanism.
 
 *You want reproducible, inspectable, verdict-bearing science.*
 
-<div class="viva-grid" markdown>
-
-<div class="viva-card part-investigate" markdown>
-### 1. [Set up](investigate/workspaces-and-workbench.md)
-Scaffold and start the server.
-</div>
-
-<div class="viva-card part-investigate" markdown>
-### 2. [Ask a question](investigate/studies.md)
-Wrap one question, one emit-contract, one pass/fail bar around a composite.
-</div>
-
-<div class="viva-card part-investigate" markdown>
-### 3. [See the result](investigate/analyses-visualizations-report-cards.md)
-Figures, tables, and graded scorecards.
-</div>
-
-<div class="viva-card part-investigate" markdown>
-### 4. [Build the argument](investigate/investigations.md)
-Group studies into a gated DAG.
-</div>
-
-<div class="viva-card part-investigate" markdown>
-### 5. [Make it defensible](investigate/rigor-and-evidence.md)
-Computed-not-asserted verdicts, gates, and provenance.
-</div>
-
-</div>
+1. [**Set up**](investigate/workspaces-and-workbench.md) — scaffold and start the server.
+2. [**Ask a question**](investigate/studies.md) — wrap one question, one emit-contract, one pass/fail bar around a composite.
+3. [**See the result**](investigate/analyses-visualizations-report-cards.md) — figures, tables, and graded scorecards.
+4. [**Build the argument**](investigate/investigations.md) — group studies into a gated DAG.
+5. [**Make it defensible**](investigate/rigor-and-evidence.md) — computed-not-asserted verdicts, gates, and provenance.
 
 **Then:** follow it end to end in [A worked example](reference/worked-example.md).
 
@@ -107,29 +60,10 @@ Computed-not-asserted verdicts, gates, and provenance.
 
 *You want AI agents to build and run investigations on your behalf.*
 
-<div class="viva-grid" markdown>
-
-<div class="viva-card part-reference" markdown>
-### 1. [How agents fit](investigate/working-with-agents.md)
-The AI-free tool + swappable-plugin split and the access contract.
-</div>
-
-<div class="viva-card part-reference" markdown>
-### 2. [The skills](reference/skills.md)
-Every `/viva-*` command and what it wraps.
-</div>
-
-<div class="viva-card part-reference" markdown>
-### 3. [The API](reference/http-api.md)
-The endpoints agents call.
-</div>
-
-<div class="viva-card part-reference" markdown>
-### 4. [The shapes](reference/schemas.md)
-The YAML shapes agents read and write.
-</div>
-
-</div>
+1. [**How agents fit**](investigate/working-with-agents.md) — the AI-free tool + swappable-plugin split and the access contract.
+2. [**The skills**](reference/skills.md) — every `/viva-*` command and what it wraps.
+3. [**The API**](reference/http-api.md) — the endpoints agents call.
+4. [**The shapes**](reference/schemas.md) — the YAML shapes agents read and write.
 
 ---
 
