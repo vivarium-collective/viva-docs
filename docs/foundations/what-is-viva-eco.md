@@ -34,6 +34,17 @@ orchestrated across scales.
 !!! quote "The guiding principle"
     New science is a **new study**, not a patch to the model.
 
+<figure class="viva-figure">
+<img src="../assets/figures/framework-overview.png" alt="Three-panel overview: each subsystem in its own best formalism; process bigraphs make coupling explicit as a nested composite; compositions become reusable, testable simulations.">
+<figcaption><strong>Process Bigraph composes heterogeneous models into executable, reusable
+multiscale simulations.</strong> (a) Each subsystem is modeled in the formalism best suited
+to it — ODEs, flux-balance analysis, reaction–diffusion PDEs, agent-based models, learned
+dynamics. (b) Typed <strong>process interfaces</strong> expose variables and make coupling
+explicit, connecting models across formalisms and scales. (c) Process Bigraph encodes
+components, interfaces, and couplings as declarative specifications that execute, analyze,
+test, and share. <small>(Agmon &amp; Spangler, Fig 1.)</small></figcaption>
+</figure>
+
 ## The two spines
 
 Vivarium is built as **two spines wired into one discovery loop**.
