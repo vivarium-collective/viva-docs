@@ -27,31 +27,27 @@ running it.
 ## What `bigraph-schema` is
 
 `bigraph-schema` "provides a serializable type schema for compositional and multiscale
-modeling … the foundation of the Vivarium 2.0 simulation framework." It is three things:
+modeling … the foundation of the Vivarium 2.0 simulation framework." It is three things at
+once:
 
-<div class="viva-grid" markdown>
+- **A type language** — a compact string grammar (`float`, `map[float]`,
+  `array[(3|4),float]`, `link[x:integer,y:string]`) over a set of base types (scalars,
+  containers, wiring types, Milner's structural types) that the grammar composes.
+- **A registry** — the **`Core`** object: types, edges (links), and methods the engine
+  consults. Register a type or process class once and every operation knows it.
+- **A reversible codec + algebra** — type-aware operations (`check`, `default`,
+  `serialize`/`realize`, `apply`, `resolve`/`reconcile`, `traverse`) that dispatch on the
+  compiled type and translate between a compiled (in-memory) and an encoded
+  (JSON-compatible) representation.
 
-<div class="viva-card" markdown>
-### A type language
-A compact string grammar — `float`, `map[float]`, `array[(3|4),float]`,
-`link[x:integer,y:string]` — plus a set of base types (scalars, containers, wiring types,
-Milner's structural types) that the grammar composes.
-</div>
-
-<div class="viva-card" markdown>
-### A registry
-The **`Core`** object: a registry of types, edges (links), and methods that the engine
-consults. You register a new type or process class once and every operation knows about it.
-</div>
-
-<div class="viva-card" markdown>
-### A reversible codec + algebra
-Type-aware operations — `check`, `default`, `serialize`/`realize`, `apply`,
-`resolve`/`reconcile`, `traverse` — that all dispatch on the compiled type, translating
-between a compiled (in-memory) and an encoded (JSON-compatible) representation.
-</div>
-
-</div>
+!!! abstract "The formal picture"
+    Each type is a triple `(X, U, apply)`: a set of states `X`, a set of updates `U`, and an
+    action `apply : X × U → X`. Updates form a **monoid** under `reconcile` with identity `ε`
+    (`None`/`0`); the schema constructors (`list[·]`, `map[·]`, `array[·]`, …) lift those
+    monoids **functorially**; and a Composite is a **coalgebra** whose one tick is
+    `read → run → reconcile → apply`. Everything below is the concrete API that realizes this
+    structure — the categorical treatment lives in `doc/composite_algebra.md`, summarized in
+    [The composite algebra](#the-composite-algebra-resolve-reconcile-merge).
 
 Its place in the stack is to supply **Schema**, **State**, and **Update** and the algebra
 that relates them; [`process-bigraph`](processes-and-steps.md) builds the Composite,
@@ -105,24 +101,11 @@ discovery (it walks installed distributions and auto-registers any types, edges,
 visualizers they advertise), caches that, and hands back an **isolated copy**. Isolation
 is the point: registering a type, link, or method on one core never leaks into another.
 
-<div class="viva-grid" markdown>
-
-<div class="viva-card" markdown>
-#### `core.registry`
-string key → type (a `Node` class, instance, or dict). The type namespace.
-</div>
-
-<div class="viva-card" markdown>
-#### `core.link_registry`
-string key → edge class. Where process/step classes live so a `link` can name one.
-</div>
-
-<div class="viva-card" markdown>
-#### `core.method_registry`
-string key → callable. Extension hooks the operations can call by name.
-</div>
-
-</div>
+| Registry | Maps | Holds |
+|---|---|---|
+| `core.registry` | string key → type (`Node` class, instance, or dict) | the type namespace |
+| `core.link_registry` | string key → edge class | process/step classes, so a `link` can name one |
+| `core.method_registry` | string key → callable | extension hooks the operations call by name |
 
 ```python
 def test_allocate_core_isolation():
@@ -242,38 +225,12 @@ operation passes its schema argument through.
 exact set drifts as the package grows, so treat this as the shape of the family, not a
 closed list:
 
-<div class="viva-grid" markdown>
-
-<div class="viva-card" markdown>
-#### Scalars / atoms
-`empty`, `boolean` (and `or`/`and`/`xor`), `integer`, `float`/`float64`, `number`,
-`complex`, `delta` (a float used for additive updates), `nonnegative`, `range`, `string`,
-`enum`, `dtype`. `number` carries `_units` (a pint string) and `_bits`, so `integer[64]`
-and `float[32]` are spellable.
-</div>
-
-<div class="viva-card" markdown>
-#### Wrappers
-A `Wrap` holds an inner `_value` node and changes its behavior: `maybe` (nullable, default
-`None`), `overwrite` (apply replaces), `const` (apply is a no-op), `quote` (opaque
-passthrough), plus divide-behavior wrappers (`divide_reset`, `divide_share`,
-`lineage_seed`).
-</div>
-
-<div class="viva-card" markdown>
-#### Containers
-`list`, `set`, `map` (`_key`+`_value`), `tree` (a `_leaf` type nested arbitrarily deep),
-`array` (numpy `_shape`+`_data`+`_units`), `dataframe`, `tuple`, `union`.
-</div>
-
-<div class="viva-card" markdown>
-#### Wiring & runtime types
-`path` (a wire address — apply replaces, not concatenates), `wires`, `schema`, and
-**`link`** (the edge node with `_inputs`/`_outputs` port types and `inputs`/`outputs`
-wires). Plus `quantity` (a pint value), `function`, `object`, `random_state`.
-</div>
-
-</div>
+| Family | Types |
+|---|---|
+| **Scalars / atoms** | `empty`, `boolean` (+ `or`/`and`/`xor`), `integer`, `float`/`float64`, `number`, `complex`, `delta` (a float for additive updates), `nonnegative`, `range`, `string`, `enum`, `dtype`. `number` carries `_units` (a pint string) and `_bits`, so `integer[64]` and `float[32]` are spellable. |
+| **Wrappers** | A `Wrap` holds an inner `_value` and changes its behavior: `maybe` (nullable, default `None`), `overwrite` (apply replaces), `const` (apply is a no-op), `quote` (opaque passthrough), plus divide wrappers (`divide_reset`, `divide_share`, `lineage_seed`). |
+| **Containers** | `list`, `set`, `map` (`_key`+`_value`), `tree` (a `_leaf` nested arbitrarily deep), `array` (numpy `_shape`+`_data`+`_units`), `dataframe`, `tuple`, `union`. |
+| **Wiring & runtime** | `path` (a wire address — apply replaces, not concatenates), `wires`, `schema`, **`link`** (the edge node: `_inputs`/`_outputs` port types + `inputs`/`outputs` wires). Plus `quantity` (a pint value), `function`, `object`, `random_state`. |
 
 The **Milner structural types** — `site` (a hole in the place graph), `inner_name` /
 `outer_name` (open link-graph endpoints), and `face` (an interface `⟨m, X⟩`) — are what
@@ -644,19 +601,10 @@ updates, and `apply`s the result — the loop from `doc/composite_algebra.md`. Y
 call `apply` or `reconcile` by hand; you rely on having *declared the right types* so those
 operations do the right thing automatically.
 
-<div class="viva-grid" markdown>
-
-<div class="viva-card" markdown>
-### [Build dynamics](processes-and-steps.md)
-Write an `Edge` that declares typed `inputs()`/`outputs()` and returns deltas this layer merges.
-</div>
-
-<div class="viva-card" markdown>
-### [Wire them up](composites-and-wiring.md)
-Connect ports to store paths and nest composites, where `view`/`project` and `resolve` do their work per tick.
-</div>
-
-</div>
+- **[Build dynamics](processes-and-steps.md)** — write an `Edge` with typed
+  `inputs()`/`outputs()` that returns deltas this layer merges.
+- **[Wire them up](composites-and-wiring.md)** — connect ports to store paths and nest
+  composites, where `view`/`project` and `resolve` run per tick.
 
 ---
 
