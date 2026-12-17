@@ -7,34 +7,14 @@ tags:
 
 # Tutorials
 
-Hands-on, copy-paste walkthroughs. Unlike the concept chapters (which explain *why*), these
-are *do-this-now* — and they assume **no AI agent**: a scientist with a terminal can follow
-every step. Agents are a wonderful accelerator, but Vivarium works fine without one, and these
-tutorials prove it.
+A code-first track for people who want to see the actual Python. Runnable Jupyter
+notebooks go from a single typed update to a coupled, multi-simulator model turned
+into a study — and on to an investigation. Every notebook is **executed end-to-end in
+CI** ([viva-tutorials](https://github.com/vivarium-collective/viva-tutorials)), so the
+outputs you read are real, and you can open any one in Colab from the badge at its top.
 
-<div class="viva-grid" markdown>
-
-<div class="viva-card part-build" markdown>
-### :material-rocket-launch: [Run your first model](first-run.md)
-*10 minutes · no setup.* Bootstrap a workspace, run the predator–prey demo that ships with it,
-and see the oscillation in your browser. The fastest way to know it works on your machine.
-</div>
-
-<div class="viva-card part-investigate" markdown>
-### :material-flask-outline: [Turn a run into a verdict](first-study.md)
-*10 minutes.* Wrap the demo run in a study with a pass/fail bar and read the graded,
-computed-not-asserted verdict. The smallest honest piece of the science spine.
-</div>
-
-</div>
-
-## Code tutorials
-
-A code-first track for people who want to see the actual Python. Nine runnable
-Jupyter notebooks go from a single typed update to a coupled, multi-simulator model
-turned into a study. Every notebook is **executed end-to-end in CI**
-([viva-tutorials](https://github.com/vivarium-collective/viva-tutorials)), so the
-outputs you read are real — and you can open any one in Colab from the badge at its top.
+Prefer a terminal walkthrough with no code? See
+[Run your first model](first-run.md) and [Turn a run into a verdict](first-study.md).
 
 | # | Notebook | What you learn |
 |---|----------|----------------|
