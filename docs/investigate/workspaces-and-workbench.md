@@ -7,7 +7,7 @@ tags:
 
 # Workspaces & the Workbench
 
-Everything in the [Investigate](studies.md) half of the guide happens in one place: a
+Everything in the [Run studies](studies.md) half of the guide happens in one place: a
 **workspace** — a directory that *is* the model — driven by the **Workbench**, an
 AI-free server that turns that directory into a git-backed research notebook. The data
 lives in the workspace, never in the server.

@@ -140,42 +140,43 @@ nav:
           - tutorials/code/notebooks/06-recipe-wrap-a-simulator.ipynb
           - tutorials/code/notebooks/07-recipe-compose-two-simulators.ipynb
           - tutorials/code/notebooks/08-composite-to-study.ipynb
-  - Foundations:
+  - Build models:
       - foundations/index.md
-      - foundations/what-is-viva-eco.md
-      - foundations/core-concepts.md
-      - foundations/the-stack.md
-      - foundations/the-discovery-cycle.md
-  - Build & run models:
-      - compute/index.md
-      - compute/schema-types-state.md
-      - compute/processes-and-steps.md
-      - compute/composites-and-wiring.md
-      - compute/emitters.md
-      - compute/templates-and-draft-processes.md
-      - compute/process-contracts.md
-      - Explore a bigraph: explore.md
-  - Investigate:
+      - Concepts:
+          - foundations/what-is-viva-eco.md
+          - foundations/core-concepts.md
+          - foundations/the-stack.md
+          - foundations/the-discovery-cycle.md
+      - Building:
+          - compute/index.md
+          - compute/schema-types-state.md
+          - compute/processes-and-steps.md
+          - compute/composites-and-wiring.md
+          - compute/emitters.md
+          - compute/templates-and-draft-processes.md
+          - compute/process-contracts.md
+          - Explore a bigraph: explore.md
+      - Module catalog:
+          - catalog.md
+          - Ecosystem map: catalog/map.md
+          - Simulation methods: catalog/methods.md
+  - Run studies:
       - investigate/index.md
-      - investigate/workspaces-and-workbench.md
+      - Workspaces & the Workbench: investigate/workspaces-and-workbench.md
       - investigate/studies.md
       - investigate/analyses-visualizations-report-cards.md
       - investigate/investigations.md
       - investigate/rigor-and-evidence.md
-      - investigate/working-with-agents.md
-  - Module catalog:
-      - catalog.md
-      - Ecosystem map: catalog/map.md
-      - Simulation methods: catalog/methods.md
-  - Use with Claude:
+      - The public hub (vivaworkbench.org): use-with-claude/the-hub.md
+  - Work with agents:
       - use-with-claude/index.md
       - use-with-claude/across-surfaces.md
       - use-with-claude/claude-science.md
-      - use-with-claude/the-hub.md
+      - How agents fit: investigate/working-with-agents.md
+      - The skills: reference/skills.md
   - Reference:
       - reference/index.md
       - reference/viva-core.md
-      - reference/skills.md
       - reference/http-api.md
       - reference/schemas.md
       - reference/install-and-deploy.md

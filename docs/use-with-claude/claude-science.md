@@ -18,7 +18,7 @@ the role `bigraph-schema` plays in the viz, and the current status.
     **live**. But the MCP endpoint itself (`https://compose.cam.uchc.edu/mcp`) is **not
     deployed** at the time of writing (a plain request returns 404). Until it is, the one-click
     Chat connector can't be added. Everything below describes the intended flow; the parts that
-    work **today** are the local routes in [Use with Claude](index.md).
+    work **today** are the local routes in [Work with agents](index.md).
 
 ## The architecture: one process-bigraph plane
 
@@ -101,7 +101,7 @@ Even before the Chat connector lands, the hosted compose-api is reachable:
   compose-api adapter (no `viva-mcp` involved).
 - **From a connected machine or sandbox** in Claude Science, your **code cells** can call the
   compose-api client — or drive the local `viva-local` tools — directly. This is the path that
-  works now; see [Use with Claude](index.md) and
+  works now; see [Work with agents](index.md) and
   [Running locally](../reference/install-and-deploy.md).
 
 ---
