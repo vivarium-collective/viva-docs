@@ -74,7 +74,7 @@ You don't need the tutorials repo to build models — the engine is on PyPI. Ins
 run a composite from a plain `.py` file or a REPL:
 
 ```bash
-pip install process-bigraph==1.11.2 bigraph-viz==2.0.3 matplotlib
+pip install process-bigraph bigraph-viz matplotlib
 ```
 
 ```python
