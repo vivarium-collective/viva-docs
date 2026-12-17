@@ -49,28 +49,20 @@ test, and share. <small>(Agmon &amp; Spangler, Fig 1.)</small></figcaption>
 
 Vivarium is built as **two spines wired into one discovery loop**.
 
-<div class="viva-grid" markdown>
+**The computational spine — *what runs*.** A compositional runtime built on Milner's
+bigraphs. State lives in typed **Stores**; dynamics live in **Processes** (temporal) and
+**Steps** (reactive) wired to those stores; whole simulations nest as **Composites**.
+Updates are **deltas** merged by the type system. Packages: `bigraph-schema` (the type
+system beneath every store), `process-bigraph` (the engine), and `viva-emitters` (records
+each run and reads its trajectories back).
 
-<div class="viva-card" markdown>
-### :material-cog: The computational spine — *what runs*
-A compositional runtime built on Milner's bigraphs. State lives in typed **Stores**;
-dynamics live in **Processes** (temporal) and **Steps** (reactive) wired to those stores;
-whole simulations nest as **Composites**. Updates are **deltas** merged by the type
-system. Packages: `bigraph-schema` (the type system beneath every store), `process-bigraph`
-(the engine), and `viva-emitters` (records each run and reads its trajectories back).
-</div>
-
-<div class="viva-card" markdown>
-### :material-brain: The agentic spine — *what reasons*
-A knowledge layer that frames each model run as a **Study** inside an **Investigation**.
-Studies form a DAG through prerequisite gates; a code-computed evaluator rolls runs up
-into a **verdict**, a **readiness** score, and open **epistemic debts**. The framework itself
-is `discovery-engine` (the study/investigation model, the evaluator + rigor scorecard, and
-the discovery cycle) — pure and AI-free; `viva-superpowers` adds the `/viva-*` skills that
-*drive* it. An agent reasons over this spine; the spine never contains one.
-</div>
-
-</div>
+**The agentic spine — *what reasons*.** A knowledge layer that frames each model run as a
+**Study** inside an **Investigation**. Studies form a DAG through prerequisite gates; a
+code-computed evaluator rolls runs up into a **verdict**, a **readiness** score, and open
+**epistemic debts**. The framework itself is `discovery-engine` (the study/investigation
+model, the evaluator + rigor scorecard, and the discovery cycle) — pure and AI-free;
+`viva-superpowers` adds the `/viva-*` skills that *drive* it. An agent reasons over this
+spine; the spine never contains one.
 
 A single simulation answers nothing on its own. The computational spine makes a model
 *run*; the agentic spine gives that run a *scientific shape* — a question it answers, a

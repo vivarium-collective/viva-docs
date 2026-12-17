@@ -19,48 +19,17 @@ engine supplies the structure, the gates, and the honesty rules everywhere else.
 
 ## The six stages
 
-<div class="viva-grid" markdown>
+Stages 1, 2, 5, and 6 are the **Investigate** phase (the agentic spine reasoning); 3 and 4
+are the **Build** phase (the computational spine doing the work).
 
-<div class="viva-card part-investigate" markdown>
-### 1 · Question
-Frame the research question and load the cycle's inputs — the workspace's composites, prior
-studies, findings, and open debts.
-</div>
-
-<div class="viva-card part-investigate" markdown>
-### 2 · Hypothesize
-Propose candidate mechanisms and the predictions that would distinguish them. This is the
-*generation seam* — the one place an LLM is asked to be creative — fenced by the honesty
-rules (no fabricated numbers; provided mechanisms only).
-</div>
-
-<div class="viva-card part-build" markdown>
-### 3 · Model
-Get the model that could answer the question: **reuse** an existing composite, **compose**
-several simulators, or **build** a new process by wrapping a real tool. The computational
-spine does the work.
-</div>
-
-<div class="viva-card part-build" markdown>
-### 4 · Experiment
-Design discriminating studies and run them: plan the candidate actions, author the arms and
-the acceptance **tests**, seed the study, and execute the runs.
-</div>
-
-<div class="viva-card part-investigate" markdown>
-### 5 · Evaluate
-Grade each run against its tests, reconcile the evidence, and compare hypotheses. A
-**report card** compiles a run into a signed margin per axis; the engine rolls those into a
-**verdict** — *computed, not asserted*.
-</div>
-
-<div class="viva-card part-investigate" markdown>
-### 6 · Synthesize
-Roll the verdicts up into findings, decisions, and visualizations — and propose the next
-studies. The cycle closes: synthesis surfaces the next question.
-</div>
-
-</div>
+| # | Stage | Phase | What happens |
+|---|---|---|---|
+| 1 | **Question** | Investigate | Frame the research question and load the cycle's inputs — the workspace's composites, prior studies, findings, open debts. |
+| 2 | **Hypothesize** | Investigate | Propose candidate mechanisms and the predictions that distinguish them. The *generation seam* — the one place an LLM is asked to be creative — fenced by the honesty rules (no fabricated numbers; provided mechanisms only). |
+| 3 | **Model** | Build | Get the model that could answer the question: **reuse** an existing composite, **compose** several simulators, or **build** a new process by wrapping a real tool. |
+| 4 | **Experiment** | Build | Design discriminating studies and run them: plan the candidate actions, author the arms and the acceptance **tests**, seed the study, execute the runs. |
+| 5 | **Evaluate** | Investigate | Grade each run against its tests, reconcile the evidence, compare hypotheses. A **report card** compiles a run into a signed margin per axis; the engine rolls those into a **verdict** — *computed, not asserted*. |
+| 6 | **Synthesize** | Investigate | Roll the verdicts up into findings, decisions, and visualizations — and propose the next studies. The cycle closes: synthesis surfaces the next question. |
 
 !!! note "Where the stages live in the object model"
     The stages are not new machinery — they are views of the objects you already know. A
