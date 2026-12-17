@@ -125,21 +125,23 @@ nav:
   - Get started:
       - start-here.md
       - quickstart.md
+      - Run your first model: tutorials/first-run.md
+      - Turn a run into a verdict: tutorials/first-study.md
       - Run Vivarium locally: run-locally.md
   - Tutorials:
       - tutorials/index.md
-      - tutorials/first-run.md
-      - tutorials/first-study.md
       - Code tutorials (notebooks):
           - tutorials/code/notebooks/00-hello-vivarium.ipynb
           - tutorials/code/notebooks/01-schema-and-state.ipynb
-          - tutorials/code/notebooks/02-your-first-process.ipynb
-          - tutorials/code/notebooks/03-steps-vs-processes.ipynb
-          - tutorials/code/notebooks/04-composites-and-wiring.ipynb
-          - tutorials/code/notebooks/05-emitters-and-output.ipynb
-          - tutorials/code/notebooks/06-recipe-wrap-a-simulator.ipynb
-          - tutorials/code/notebooks/07-recipe-compose-two-simulators.ipynb
-          - tutorials/code/notebooks/08-composite-to-study.ipynb
+          - tutorials/code/notebooks/02-units-and-dimensions.ipynb
+          - tutorials/code/notebooks/03-your-first-process.ipynb
+          - tutorials/code/notebooks/04-steps-vs-processes.ipynb
+          - tutorials/code/notebooks/05-composites-and-wiring.ipynb
+          - tutorials/code/notebooks/06-emitters-and-output.ipynb
+          - tutorials/code/notebooks/07-recipe-wrap-a-simulator.ipynb
+          - tutorials/code/notebooks/08-recipe-compose-two-simulators.ipynb
+          - tutorials/code/notebooks/09-composite-to-study.ipynb
+          - tutorials/code/notebooks/10-composite-from-catalog.ipynb
   - Build models:
       - foundations/index.md
       - Concepts:
