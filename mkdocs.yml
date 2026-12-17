@@ -103,6 +103,16 @@ markdown_extensions:
 plugins:
   - search
   - tags
+  - mkdocs-jupyter:
+      execute: false          # render the committed outputs; execution is gated in viva-tutorials CI
+      include_source: true
+      ignore_h1_titles: true
+
+# The code tutorials live in the viva-tutorials submodule at docs/tutorials/code.
+# Render only its notebooks; keep its README / pyproject / docs out of the strict build.
+exclude_docs: |
+  tutorials/code/**
+  !tutorials/code/notebooks/*.ipynb
 
 extra:
   social:
@@ -120,6 +130,16 @@ nav:
       - tutorials/index.md
       - tutorials/first-run.md
       - tutorials/first-study.md
+      - Code tutorials (notebooks):
+          - tutorials/code/notebooks/00-hello-vivarium.ipynb
+          - tutorials/code/notebooks/01-schema-and-state.ipynb
+          - tutorials/code/notebooks/02-your-first-process.ipynb
+          - tutorials/code/notebooks/03-steps-vs-processes.ipynb
+          - tutorials/code/notebooks/04-composites-and-wiring.ipynb
+          - tutorials/code/notebooks/05-emitters-and-output.ipynb
+          - tutorials/code/notebooks/06-recipe-wrap-a-simulator.ipynb
+          - tutorials/code/notebooks/07-recipe-compose-two-simulators.ipynb
+          - tutorials/code/notebooks/08-composite-to-study.ipynb
   - Foundations:
       - foundations/index.md
       - foundations/what-is-viva-eco.md
