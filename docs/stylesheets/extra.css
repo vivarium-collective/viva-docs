@@ -899,3 +899,25 @@
   max-height: 62vh; overflow-y: auto; box-shadow: 0 10px 34px rgba(0,0,0,.22); }
 .methods-cov .mc-drill-list { grid-template-columns: 1fr; }
 .methods-cov .mc-drill-head { position: sticky; top: 0; background: inherit; padding-top: 2px; margin-top: -2px; }
+
+/* ------------------------------------------------------------------ *
+ * Rendered tutorial notebooks (mkdocs-jupyter): give code cells more  *
+ * horizontal room so long lines are visible without cramped scrolling.*
+ * Scoped with :has() to pages that actually embed a notebook, so prose *
+ * pages keep their readable measure.                                   *
+ * ------------------------------------------------------------------ */
+.md-grid:has(.jupyter-wrapper) {
+  max-width: 90rem;
+}
+/* Let each code input use the full widened column and wrap long lines as a
+   fallback, so nothing is clipped off the right edge even when scrolled. */
+.jupyter-wrapper .jp-Cell-inputWrapper,
+.jupyter-wrapper .jp-InputArea,
+.jupyter-wrapper .jp-InputArea-editor {
+  width: 100%;
+  max-width: 100%;
+}
+.jupyter-wrapper .highlight-ipynb pre {
+  white-space: pre;
+  overflow-x: auto;
+}
