@@ -18,29 +18,15 @@ that makes the whole framework compose is that **an edge never talks to another 
 directly** — it reads and writes **shared stores**, and that shared wiring *is* the
 coupling between edges.
 
-That gives an edge a strict job:
+That gives an edge a strict job — read, compute, return a delta:
 
-<div class="viva-grid" markdown>
-
-<div class="viva-card" markdown>
-### :material-import: Read
-The runtime hands `update()` a `state` dict whose keys are the edge's **input port
-names**, with values pulled from the stores those ports are wired to.
-</div>
-
-<div class="viva-card" markdown>
-### :material-calculator: Compute
-The edge does its work — an integration step, an FBA solve, a unit conversion, a report
-card — using only what it was given plus its own `config`.
-</div>
-
-<div class="viva-card" markdown>
-### :material-export: Return a delta
-It **returns** a dict keyed by **output port names**. It does *not* write anything itself.
-The runtime merges that delta into shared state through the type's `apply` rule.
-</div>
-
-</div>
+1. **Read.** The runtime hands `update()` a `state` dict whose keys are the edge's **input
+   port names**, with values pulled from the stores those ports are wired to.
+2. **Compute.** The edge does its work — an integration step, an FBA solve, a unit
+   conversion, a report card — using only what it was given plus its own `config`.
+3. **Return a delta.** It returns a dict keyed by **output port names**; it never writes
+   anything itself. The runtime merges that delta into shared state through the type's
+   `apply` rule.
 
 ```mermaid
 flowchart LR

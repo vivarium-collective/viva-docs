@@ -73,23 +73,13 @@ The *Composition Interface Protocol* describes structure. What it does not speci
 It helps to keep two things apart: *composition* is how edges are wired together through
 shared stores, while *orchestration* is when each one acts and how its updates combine.
 
-<div class="viva-grid" markdown>
-
-<div class="viva-card" markdown>
-### A **Process** — temporal
-Declares an **interval** (a timestep) and an `update(state, interval)` method that advances
-dynamics over a span of time — an ODE integrator, an FBA solve, a stochastic step, a
-spatial update. The clock drives it.
-</div>
-
-<div class="viva-card" markdown>
-### A **Step** — reactive
-Declares **no interval**. Its `update(state)` fires when its inputs are ready — a dataflow
-rule run to convergence. Steps form a DAG that settles whenever the state they depend on
-changes. **Emitters, analyses, visualizations, and report cards are all Steps.**
-</div>
-
-</div>
+- **A Process — temporal.** Declares an **interval** (a timestep) and an
+  `update(state, interval)` method that advances dynamics over a span of time — an ODE
+  integrator, an FBA solve, a stochastic step, a spatial update. The clock drives it.
+- **A Step — reactive.** Declares **no interval**. Its `update(state)` fires when its
+  inputs are ready — a dataflow rule run to convergence; the steps form a DAG that settles
+  whenever the state they depend on changes. **Emitters, analyses, visualizations, and
+  report cards are all Steps.**
 
 Together, processes and steps let one simulation express both **continuous dynamics**
 (processes running at regular intervals) and **discrete events** (steps firing in response
