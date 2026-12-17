@@ -158,10 +158,10 @@ nav:
           - compute/templates-and-draft-processes.md
           - compute/process-contracts.md
           - Explore a bigraph: explore.md
-      - Module catalog:
-          - catalog.md
-          - Ecosystem map: catalog/map.md
-          - Simulation methods: catalog/methods.md
+  - Catalog:
+      - catalog.md
+      - Ecosystem map: catalog/map.md
+      - Simulation methods: catalog/methods.md
   - Run studies:
       - investigate/index.md
       - Workspaces & the Workbench: investigate/workspaces-and-workbench.md
