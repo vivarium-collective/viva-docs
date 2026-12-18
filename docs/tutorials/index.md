@@ -29,6 +29,7 @@ Prefer a terminal walkthrough with no code? See
 | 8 | [Recipe: compose two](code/notebooks/08-recipe-compose-two-simulators.ipynb) | couple two simulators (dynamic FBA) |
 | 9 | [Composite to study](code/notebooks/09-composite-to-study.ipynb) | turn a model into auditable evidence; viz + test as Steps |
 | 10 | [Composite from the catalog](code/notebooks/10-composite-from-catalog.ipynb) | pull a ready-made composite, inspect, draw, run, visualize |
+| 11 | [Recipe: estimate → ensemble → analyze → visualize](code/notebooks/11-recipe-parameter-estimation-ensemble.ipynb) | a four-step workflow as one Step DAG: fit, propagate uncertainty, summarize, plot |
 
 ## Run the notebooks locally
 

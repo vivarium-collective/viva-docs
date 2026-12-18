@@ -142,6 +142,7 @@ nav:
           - tutorials/code/notebooks/08-recipe-compose-two-simulators.ipynb
           - tutorials/code/notebooks/09-composite-to-study.ipynb
           - tutorials/code/notebooks/10-composite-from-catalog.ipynb
+          - tutorials/code/notebooks/11-recipe-parameter-estimation-ensemble.ipynb
   - Build models:
       - foundations/index.md
       - Concepts:
