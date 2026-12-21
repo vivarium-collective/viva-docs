@@ -27,9 +27,11 @@ Prefer a terminal walkthrough with no code? See
 | 6 | [Emitters & output](code/notebooks/06-emitters-and-output.ipynb) | record state, pull into a dataframe, plot |
 | 7 | [Recipe: wrap a simulator](code/notebooks/07-recipe-wrap-a-simulator.ipynb) | bridge a real SBML/ODE engine as a Process |
 | 8 | [Recipe: compose two](code/notebooks/08-recipe-compose-two-simulators.ipynb) | couple two simulators (dynamic FBA) |
-| 9 | [Composite to study](code/notebooks/09-composite-to-study.ipynb) | turn a model into auditable evidence; viz + test as Steps |
+| 9 | [Templates, sites & holes](code/notebooks/09-templates-and-holes.ipynb) | design a composite with a slot left open, inspect it, fill it, build and run |
 | 10 | [Composite from the catalog](code/notebooks/10-composite-from-catalog.ipynb) | pull a ready-made composite, inspect, draw, run, visualize |
 | 11 | [Recipe: estimate → ensemble → analyze → visualize](code/notebooks/11-recipe-parameter-estimation-ensemble.ipynb) | a four-step workflow as one Step DAG: fit, propagate uncertainty, summarize, plot |
+| 12 | [Process contracts](code/notebooks/12-process-contracts.ipynb) | design-by-contract: requires/ensures/cost, wire discharge, runtime enforcement |
+| 13 | [Studies & investigations](code/notebooks/13-studies-and-investigations.ipynb) | turn a model into auditable evidence; a study is a composite with a model site, an investigation one site per member |
 
 ## Run the notebooks locally
 
