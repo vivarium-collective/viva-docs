@@ -16,28 +16,58 @@ outputs you read are real, and you can open any one in Colab from the badge at i
 Prefer a terminal walkthrough with no code? See
 [Run your first model](first-run.md) and [Turn a run into a verdict](first-study.md).
 
+The series moves through five acts: the data model, authoring processes, composing
+them, wrapping real tools, and the ecosystem that turns a composite into a study. Read
+them in order — each ends with a link to the next.
+
+**A · Foundations — the data model**
+
 | # | Notebook | What you learn |
 |---|----------|----------------|
 | 0 | [Hello, Vivarium](code/notebooks/00-hello-vivarium.ipynb) | run a composite, watch it tick and emit |
 | 1 | [Schema & state](code/notebooks/01-schema-and-state.ipynb) | types, stores, and the `apply` law (why deltas merge) |
-| 2 | [Units & dimensions](code/notebooks/02-units-and-dimensions.ipynb) | units on port types; the engine converts across wires |
-| 3 | [Your first process](code/notebooks/03-your-first-process.ipynb) | write a `Process`: ports, interval, update |
-| 4 | [Steps vs processes](code/notebooks/04-steps-vs-processes.ipynb) | derived state, and delta vs overwrite semantics |
-| 5 | [Composites & wiring](code/notebooks/05-composites-and-wiring.ipynb) | wire processes through a shared store; draw the bigraph |
-| 6 | [Emitters & output](code/notebooks/06-emitters-and-output.ipynb) | record state, pull into a dataframe, plot |
-| 7 | [Recipe: wrap a simulator](code/notebooks/07-recipe-wrap-a-simulator.ipynb) | bridge a real SBML/ODE engine as a Process |
-| 8 | [Recipe: compose two](code/notebooks/08-recipe-compose-two-simulators.ipynb) | couple two simulators (dynamic FBA) |
-| 9 | [Templates, sites & holes](code/notebooks/09-templates-and-holes.ipynb) | design a composite with a slot left open, inspect it, fill it, build and run |
-| 10 | [Composite from the catalog](code/notebooks/10-composite-from-catalog.ipynb) | pull a ready-made composite, inspect, draw, run, visualize |
-| 11 | [Recipe: estimate → ensemble → analyze → visualize](code/notebooks/11-recipe-parameter-estimation-ensemble.ipynb) | a four-step workflow as one Step DAG: fit, propagate uncertainty, summarize, plot |
-| 12 | [Process contracts](code/notebooks/12-process-contracts.ipynb) | design-by-contract: requires/ensures/cost, wire discharge, runtime enforcement |
-| 13 | [Studies & investigations](code/notebooks/13-studies-and-investigations.ipynb) | turn a model into auditable evidence; a study is a composite with a model site, an investigation one site per member |
+| 2 | [The type system up close](code/notebooks/02-the-type-system-up-close.ipynb) | inspect types, generate defaults, `fill` partial state, register your own, draw a typed instance |
+| 3 | [Units & dimensions](code/notebooks/03-units-and-dimensions.ipynb) | units on port types; the engine converts across wires |
+
+**B · Processes — authoring behavior**
+
+| # | Notebook | What you learn |
+|---|----------|----------------|
+| 4 | [Your first process](code/notebooks/04-your-first-process.ipynb) | write a `Process`: ports, interval, update |
+| 5 | [Steps vs processes](code/notebooks/05-steps-vs-processes.ipynb) | derived state, and delta vs overwrite semantics |
+| 6 | [Declarative math](code/notebooks/06-declarative-math.ipynb) | define a process from math expressions: auto-ordered pipelines, signals → events |
+
+**C · Composites — compose, observe, restructure**
+
+| # | Notebook | What you learn |
+|---|----------|----------------|
+| 7 | [Composites & wiring](code/notebooks/07-composites-and-wiring.ipynb) | wire processes through a shared store; draw the bigraph |
+| 8 | [Emitters & output](code/notebooks/08-emitters-and-output.ipynb) | record state, pull into a dataframe, plot |
+| 9 | [Graph-rewrite reactions](code/notebooks/09-graph-rewrite-reactions.ipynb) | rules that rewire the bigraph itself — run to quiescence, watch the topology change |
+
+**D · Recipes — wrapping real tools (lightest first)**
+
+| # | Notebook | What you learn |
+|---|----------|----------------|
+| 10 | [Recipe: wrap an ODE solver](code/notebooks/10-recipe-wrap-an-ode-solver.ipynb) | the wrapping pattern at its lightest — `scipy.integrate.odeint` as a Process |
+| 11 | [Recipe: wrap a simulator](code/notebooks/11-recipe-wrap-a-simulator.ipynb) | the same pattern on a real SBML/ODE engine (COPASI) |
+| 12 | [Recipe: compose two](code/notebooks/12-recipe-compose-two-simulators.ipynb) | couple two simulators (dynamic FBA) |
+| 13 | [Recipe: estimate → ensemble → analyze](code/notebooks/13-recipe-parameter-estimation-ensemble.ipynb) | a multi-step workflow as one Step DAG: fit, propagate uncertainty, summarize, plot |
+
+**E · Reuse, contracts, studies — the ecosystem**
+
+| # | Notebook | What you learn |
+|---|----------|----------------|
+| 14 | [Composite from the catalog](code/notebooks/14-composite-from-catalog.ipynb) | pull a ready-made composite, inspect, draw, run, visualize |
+| 15 | [Process contracts](code/notebooks/15-process-contracts.ipynb) | design-by-contract: requires/ensures/cost, wire discharge, runtime enforcement |
+| 16 | [Templates, sites & holes](code/notebooks/16-templates-and-holes.ipynb) | design a composite with a slot left open, inspect it, fill it, build and run |
+| 17 | [Studies & investigations](code/notebooks/17-studies-and-investigations.ipynb) | turn a model into auditable evidence; a study is a composite with a model site, an investigation one site per member |
 
 ## Run the notebooks locally
 
 Nothing needs a hosted backend — the notebooks run on your own machine. You need
-**Python ≥ 3.11**, and, for the bigraph-drawing cells in notebooks 5 and 10,
-[graphviz](https://graphviz.org) (the `dot` binary): `brew install graphviz`,
+**Python ≥ 3.11**, and, for the bigraph-drawing cells (several notebooks call
+`plot_bigraph`), [graphviz](https://graphviz.org) (the `dot` binary): `brew install graphviz`,
 `conda install -c conda-forge graphviz`, or `apt-get install graphviz`.
 
 === "uv (recommended)"
@@ -48,10 +78,10 @@ Nothing needs a hosted backend — the notebooks run on your own machine. You ne
     ```bash
     git clone https://github.com/vivarium-collective/viva-tutorials
     cd viva-tutorials
-    uv sync                                                   # core notebooks (0–6)
-    # uv sync --extra recipes                                 # + simulator bridges (7–8)
-    # uv sync --extra recipes --extra studies                 # + the study workflow (9)
-    # uv sync --extra recipes --extra studies --extra catalog # + the ecosystem catalog (10)
+    uv sync                                                   # core notebooks (0–10, 15, 16)
+    # uv sync --extra recipes                                 # + simulator bridges (11–13)
+    # uv sync --extra recipes --extra studies                 # + the study workflow (17)
+    # uv sync --extra recipes --extra studies --extra catalog # + the ecosystem catalog (14)
     uv run jupyter lab
     ```
 
@@ -63,7 +93,7 @@ Nothing needs a hosted backend — the notebooks run on your own machine. You ne
     ```bash
     conda create -n viva python=3.11 -y
     conda activate viva
-    conda install -c conda-forge graphviz -y        # for the drawing cells (5, 10)
+    conda install -c conda-forge graphviz -y        # for the bigraph-drawing cells
 
     git clone https://github.com/vivarium-collective/viva-tutorials
     cd viva-tutorials
