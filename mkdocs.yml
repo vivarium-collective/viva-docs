@@ -133,18 +133,22 @@ nav:
       - Code tutorials (notebooks):
           - tutorials/code/notebooks/00-hello-vivarium.ipynb
           - tutorials/code/notebooks/01-schema-and-state.ipynb
-          - tutorials/code/notebooks/02-units-and-dimensions.ipynb
-          - tutorials/code/notebooks/03-your-first-process.ipynb
-          - tutorials/code/notebooks/04-steps-vs-processes.ipynb
-          - tutorials/code/notebooks/05-composites-and-wiring.ipynb
-          - tutorials/code/notebooks/06-emitters-and-output.ipynb
-          - tutorials/code/notebooks/07-recipe-wrap-a-simulator.ipynb
-          - tutorials/code/notebooks/08-recipe-compose-two-simulators.ipynb
-          - tutorials/code/notebooks/09-templates-and-holes.ipynb
-          - tutorials/code/notebooks/10-composite-from-catalog.ipynb
-          - tutorials/code/notebooks/11-recipe-parameter-estimation-ensemble.ipynb
-          - tutorials/code/notebooks/12-process-contracts.ipynb
-          - tutorials/code/notebooks/13-studies-and-investigations.ipynb
+          - tutorials/code/notebooks/02-the-type-system-up-close.ipynb
+          - tutorials/code/notebooks/03-units-and-dimensions.ipynb
+          - tutorials/code/notebooks/04-your-first-process.ipynb
+          - tutorials/code/notebooks/05-steps-vs-processes.ipynb
+          - tutorials/code/notebooks/06-declarative-math.ipynb
+          - tutorials/code/notebooks/07-composites-and-wiring.ipynb
+          - tutorials/code/notebooks/08-emitters-and-output.ipynb
+          - tutorials/code/notebooks/09-graph-rewrite-reactions.ipynb
+          - tutorials/code/notebooks/10-recipe-wrap-an-ode-solver.ipynb
+          - tutorials/code/notebooks/11-recipe-wrap-a-simulator.ipynb
+          - tutorials/code/notebooks/12-recipe-compose-two-simulators.ipynb
+          - tutorials/code/notebooks/13-recipe-parameter-estimation-ensemble.ipynb
+          - tutorials/code/notebooks/14-composite-from-catalog.ipynb
+          - tutorials/code/notebooks/15-process-contracts.ipynb
+          - tutorials/code/notebooks/16-templates-and-holes.ipynb
+          - tutorials/code/notebooks/17-studies-and-investigations.ipynb
   - Build models:
       - foundations/index.md
       - Concepts:
