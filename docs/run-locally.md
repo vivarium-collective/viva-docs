@@ -86,10 +86,10 @@ into your global environment.
 
 ## Drive it with a local connector: `viva-local`
 
-The local answer to the hosted [`viva-mcp`](https://github.com/vivarium-collective/viva-mcp)
-connector is **`viva-local`**: a local **MCP server over one workspace**, backed by
-the Workbench itself — no hosted backend, no internet. It's the backup path when the
-hosted service is unreachable, and the way to drive runs entirely offline.
+The local counterpart to [`viva-mcp`](https://github.com/vivarium-collective/viva-mcp)
+(which runs composites on compose-api) is **`viva-local`**: a local **MCP server over one
+workspace**, backed by the Workbench itself — no remote backend, no internet. It never talks
+to compose-api; for remote runs, use viva-mcp.
 
 ```bash
 # register it as a connector in Claude Code (run from the workspace, or pass --workspace)
@@ -115,7 +115,7 @@ The connector exposes ten tools — the full run loop, **run → status → fetc
 | `list_simulations` | Lists the workspace's runs. |
 | `fetch_results` | Returns a completed run's emitted observables, its figure, and a bounded, downsampled trajectory. |
 
-The tool names mirror the hosted connector where the semantics match (`whoami`,
+The tool names mirror viva-mcp's where the semantics match (`whoami`,
 `catalog`, `list_simulators`, `run_simulation`, `simulation_status`, `fetch_results`),
 so a client or skill fails over between them with little change. `list_composites`,
 `rerun` and `install_module` are local extras. Two honest differences, by design:
@@ -289,8 +289,9 @@ Develop and run locally, then promote the work:
 - **Publish to the hub** — `vwb sync`, or publish the workspace to
   [vivaworkbench.org](https://vivaworkbench.org), for a read-only dashboard anyone can
   open.
-- **Re-run on the hosted backend** — run the same composite on hosted compose-api
-  through the [`viva-mcp`](https://github.com/vivarium-collective/viva-mcp) connector.
+- **Re-run on compose-api** — run the same composite on compose-api's cluster
+  through the [`viva-mcp`](https://github.com/vivarium-collective/viva-mcp) connector
+  (`export_composite` writes the document compose-api runs).
   Tie it to a **named environment declaration** so the hosted re-run resolves the same
   dependencies as your local one and the results line up.
 - **Reach a remote lab machine's dashboard** — a connected lab machine serves its
@@ -303,7 +304,7 @@ Develop and run locally, then promote the work:
 
 | | Setup | Runs on | Works offline |
 |---|---|---|---|
-| **Hosted connector** ([`viva-mcp`](use-with-claude/claude-science.md)) | None — just install the plugin | A hosted cosimulation service | No |
+| **compose-api connector** ([`viva-mcp`](use-with-claude/claude-science.md)) | Install the plugin; sign in once with `compose-api auth login` | compose-api's cluster | No |
 | **Local connector** (`viva-local`, this page) | `vwb local init`, then enable `viva-local` | Your machine, via the Workbench | **Yes** |
 | **Claude Code + live dashboard** | A workspace + `viva:workbench start` | Your machine, with the full interactive dashboard | Yes |
 
