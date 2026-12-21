@@ -8,17 +8,20 @@ tags:
 # Vivarium in Claude Science
 
 **Claude Science is claude.ai Chat.** There is no local Workbench in a Chat window, so the
-whole experience goes through one hosted **MCP connector** — `viva-mcp` — plus
-**in-conversation visualizations** rendered as MCP Apps. This page explains the architecture,
-the role `bigraph-schema` plays in the viz, and the current status.
+experience goes through **MCP connectors** — `viva-mcp` for runs on compose-api, `viva-local`
+for a local workspace — plus **in-conversation visualizations** rendered as MCP Apps. This page
+explains the architecture, the role `bigraph-schema` plays in the viz, and the current status.
 
-!!! warning "Status: the hosted endpoint is not deployed yet"
-    The connector code (hosted HTTP transport, per-user auth, the MCP-Apps viz) is built and
-    published (`viva-mcp` 0.3.0 on PyPI), and the runtime it fronts — **compose-api** — is
-    **live**. But the MCP endpoint itself (`https://compose.cam.uchc.edu/mcp`) is **not
-    deployed** at the time of writing (a plain request returns 404). Until it is, the one-click
-    Chat connector can't be added. Everything below describes the intended flow; the parts that
-    work **today** are the local routes in [Work with agents](index.md).
+!!! warning "Status: use the plugin today; the hosted endpoint is not live yet"
+    **Works today:** the **viva** plugin bundles `viva-mcp`, which runs on your own computer
+    (over stdio) and signs in with your compose-api login (`compose-api auth login`). From the
+    Claude desktop app, a chat linked to that computer runs composites and curated models on
+    compose-api with it. See [Work with agents](index.md).
+
+    **Not live yet:** the hosted endpoint, `https://mcp.compose.cam.uchc.edu/mcp`, which would
+    let any claude.ai chat add the connector with nothing installed. compose-api itself, the
+    runtime both forms front, is live. Everything under *How a user would connect* describes
+    the hosted flow.
 
 ## The architecture: one process-bigraph plane
 
@@ -29,11 +32,17 @@ The design choice is **reuse-maximal** — don't build a parallel cloud workbenc
   and already has a versioned registry, datasets, and run storage.
 - **`viva-mcp` stays a thin, stateless connector** over compose-api. It gains tools, not a
   backend — `whoami`, `run_simulation`, `simulation_status`, `fetch_results`, `catalog`,
-  `list_simulators`, datasets, and the rest.
+  `list_environments`, datasets, and the rest. It has **no study, investigation or discovery
+  tools today**; those are `viva-local`'s, over a local workspace.
 - **A study is a typed document.** Because the study lifecycle is already process-bigraph
   constructs — a baseline + variants are composites, a report card is a `TestStep`, an
   investigation is a typed graph — a graded study-run is just a compose-api run of
   composites + Steps. No new engine.
+- **Planned: studies on compose-api.** Study and investigation documents, their runs, and what
+  can be computed from them deterministically (grading, verdicts, status) are to live on
+  compose-api, so `viva-mcp` can offer them. No agents run on compose-api: the discovery
+  loop's generative steps (proposing studies, interpreting findings, filling generation
+  requests) stay in your session and write back through the API.
 
 ## Visualization in the conversation — driven by bigraph-schema
 
@@ -62,10 +71,10 @@ types — one schema-driven widget, not one viewer per model.
 
 ## How a user would connect (once deployed)
 
-1. In **claude.ai → Settings → Connectors**, add a custom connector pointing at the hosted
-   `viva-mcp` URL (an Owner can do this on Team/Enterprise orgs).
-2. Authenticate (per-user token / OAuth) — runs are then attributed to you; anonymous access
-   runs public.
+1. In **claude.ai → Settings → Connectors**, add a custom connector pointing at
+   `https://mcp.compose.cam.uchc.edu/mcp` (an Owner can do this on Team/Enterprise orgs).
+2. Sign in with your compose-api account. The hosted connector signs every caller in; your
+   runs are private to you unless you make them public.
 3. In a conversation, ask Claude to run or inspect a composite; results and the inline viz
    appear in the thread.
 
@@ -93,16 +102,18 @@ vivarium-workbench serve --workspace <dir>              # open it, or register v
   question, the tests, the recorded verdict — but not its `runs.db` or rendered figures, so to
   *see* the evidence you re-run the study locally.
 
-## Using the hosted runtime today, without the connector
+## Using compose-api today, without the hosted connector
 
-Even before the Chat connector lands, the hosted compose-api is reachable:
+- **The plugin's `viva-mcp`**, on your computer, signed in as you (above). In a Claude desktop
+  chat linked to that computer, this is the shortest path.
+- **From the Workbench**, a run can target compose-api through the Workbench's own
+  compose-api adapter (`vwb serve --backend-base-url https://compose.cam.uchc.edu`; no
+  `viva-mcp` involved).
+- **From a connected machine** in Claude Science, your **code cells** can call the
+  compose-api client directly. A Claude cloud sandbox's own shell usually cannot reach
+  compose.cam.uchc.edu unless the host is on your allowed-domains list.
 
-- **From the Workbench**, a run can target the hosted backend through the Workbench's own
-  compose-api adapter (no `viva-mcp` involved).
-- **From a connected machine or sandbox** in Claude Science, your **code cells** can call the
-  compose-api client — or drive the local `viva-local` tools — directly. This is the path that
-  works now; see [Work with agents](index.md) and
-  [Running locally](../reference/install-and-deploy.md).
+`viva-local` never talks to compose-api: it runs on the workspace's own machine.
 
 ---
 

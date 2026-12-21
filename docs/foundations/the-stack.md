@@ -25,8 +25,8 @@ three bands:
 
 <div class="layer" markdown>
 **Front ends** — `viva-superpowers` (the `/viva-*` Claude Code skills; **all AI in the
-ecosystem lives here**) and `viva-mcp` (a thin, stateless MCP connector that exposes the
-hosted runtime to Claude.ai Chat / Claude Science). Swappable: neither is needed to run the
+ecosystem lives here**) and `viva-mcp` (a thin, stateless MCP connector that runs composites on
+compose-api from a Claude session; bundled in the plugin, with a hosted version to come). Swappable: neither is needed to run the
 engine.
 </div>
 
@@ -78,7 +78,7 @@ rolls back up into a verdict.
 | **viva-discovery-engine** | you are grading a run, scoring rigor, or walking the discovery cycle | study audit · evaluation · verdict/status · rigor · the report linter · the cycle |
 | **vivarium-workbench** | you are running, browsing, or grading models in the UI/API | the server, `/api/*`, studies, report cards |
 | **viva-superpowers** | you are driving the platform with an AI agent | the `/viva-*` skills |
-| **viva-mcp** | you want the hosted runtime inside Claude.ai Chat | the MCP connector over compose-api |
+| **viva-mcp** | you want runs on compose-api's cluster from a Claude session | the MCP connector over compose-api (bundled in the plugin; a hosted version is not live yet) |
 
 ## Two extractions (why more than four packages)
 

@@ -55,14 +55,15 @@ orientation — just mention Vivarium, process-bigraph, or a composite, or invok
 | `viva:study`, `viva:run`, `viva:report`, `viva:model-build` | **Yes, headless** — the no-server library path: install viva as a library, operate on the workspace files, execute with `vwb run`, and render a static report with `vivarium-workbench-publish`, published as an artifact. No live dashboard. | **Full** — plus the live dashboard |
 | `viva:model`, `viva:tests`, `viva:harden`, `viva:consolidate` | **Authoring** — wrap a tool into a repo, author/edit tests, findings, and verdicts as files. Running and grading go through the execution skills above (headless) or the Workbench. | **Full** |
 | `viva:explore`, `viva:catalog`, `viva:viz`, `viva:investigate`, `viva:discover` | **Needs the Workbench** — these *skills* read or drive live dashboard/API state | **Full** |
-| `viva:workbench`, `viva:remote-run`, `viva:benchmark`, `viva:init`, `viva:suggest` | **No** — Claude Code-only (see below) | Yes |
+| `viva:remote-run` | **Yes, through viva-mcp** — runs on compose-api, with the plugin's viva-mcp signed in as you | Yes — also through the Workbench's remote dispatch |
+| `viva:workbench`, `viva:benchmark`, `viva:init`, `viva:suggest` | **No** — Claude Code-only (see below) | Yes |
 
 !!! note "Discovery in plain chat — the *tools* vs. the *skill*"
     The row above is about the `viva:discover` **skill**, which drives the live
     Workbench UI. The **discovery loop itself** does *not* need a server in plain
     chat: it runs through the connector's `discovery_status` / `discovery_next` /
-    `discovery_apply` / `discovery_drive` **tools** (exposed by viva-local and
-    viva-mcp), which track state in plain workspace files with no dashboard. See
+    `discovery_apply` / `discovery_drive` **tools** (exposed by viva-local; viva-mcp has
+    none yet), which track state in plain workspace files with no dashboard. See
     [Work with agents](index.md) and the
     [discovery-loop section](https://github.com/vivarium-collective/vivarium-workbench/blob/main/docs/claude-science.md#c-the-discovery-loop--engine-guided-and-honest).
     So: discovery is available in chat via the connector tools; the `viva:discover`
@@ -74,8 +75,6 @@ These need something a chat session structurally cannot provide:
 
 - **`viva:workbench`** *is* the local server — it starts and manages the long-lived
   Workbench process and dashboard the other skills talk to.
-- **`viva:remote-run`** submits runs to **viva-api**, the GovCloud simulation
-  backend, which needs credentials and network access that chat sessions don't have.
 - **`viva:benchmark`** runs a long, autonomous model-building loop across many runs.
 - **`viva:init`** is a one-time machine setup that writes the skills into
   `~/.claude/skills/`.
@@ -121,19 +120,19 @@ run stream, `viva:explore` / `viva:viz` / `viva:discover` — open the workspace
     stack installs cleanly from wheels. Prefer the session's package tool (which
     resolves wheels) over a from-source `pip` build.
 
-!!! note "On the roadmap — a hosted connector"
-    A **hosted MCP connector** ([`viva-mcp`](https://github.com/vivarium-collective/viva-mcp),
-    RFC-0009) fronts **[compose-api](https://github.com/biosimulations/compose-api)**,
-    a hosted cosimulation service running the same process-bigraph runtime as viva.
-    It lets any MCP client — chat, Claude Science, Claude Code — **run a composite,
-    poll status, and fetch results** without a local server at all. A first
-    prototype exists; once it's surfaced in the plugin, the headless install step
-    above becomes optional for runs.
+!!! note "Runs on compose-api: viva-mcp"
+    The plugin also bundles **[`viva-mcp`](https://github.com/vivarium-collective/viva-mcp)**,
+    a connector over **[compose-api](https://github.com/biosimulations/compose-api)**, the
+    cosimulation service running the same process-bigraph runtime on a cluster. It runs a
+    composite, polls status and fetches results with no local server. Today it runs on your
+    computer and signs in with your compose-api login; a hosted version at
+    `https://mcp.compose.cam.uchc.edu/mcp` is not live yet. It has no study or discovery
+    tools: those stay on viva-local for now.
 
 !!! tip "Running on your own machine instead?"
     There is also a **local** connector — `viva-local`, a local MCP server over a
-    workspace backed by the Workbench, with no hosted backend and no internet. It's
-    the offline backup to the hosted connector above. See
+    workspace backed by the Workbench, with no remote backend and no internet. It
+    never talks to compose-api; for remote runs use viva-mcp. See
     **[Run Vivarium locally](../run-locally.md)**.
 
 **Next:** [Quick start](../quickstart.md) · [Run Vivarium locally](../run-locally.md) · [Skill reference](../reference/skills.md)

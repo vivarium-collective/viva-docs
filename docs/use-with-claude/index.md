@@ -15,24 +15,27 @@ in **where the work runs** and **how Claude reaches it**:
 - **Claude Code (local)** — runs on **your machine**, against **your** workbench and files: the
   `viva:` skills + a local MCP (`viva-local`), editable installs, a localhost dashboard, full
   read/write. The richest experience, and it works **today**.
-- **Claude Science / chat (hosted)** — claude.ai chat reaches a **hosted MCP connector**
-  (`viva-mcp`) over the hosted runtime (compose-api), with in-conversation visualizations.
-  One-click, nothing installed — it depends on the hosted deploy ([status](claude-science.md)).
+- **Runs on compose-api (remote)** — the **`viva-mcp`** connector runs composites and curated
+  models on compose-api's cluster, as you. Today it ships in the **viva** plugin and runs on
+  your computer, signed in with your compose-api login; a hosted version, addable to any
+  claude.ai chat with nothing installed, is not live yet ([status](claude-science.md)).
 
 ### Two MCP surfaces, two backends — don't conflate them
 
 | | What it is | Transport | Backend | Status |
 |---|---|---|---|---|
-| **`viva-local`** | the Workbench's *own* MCP (`vwb mcp`) | local stdio | a **local workspace** | works today |
-| **`viva-mcp`** | a thin hosted connector | hosted HTTP | **compose-api** (cluster) | awaiting deploy |
+| **`viva-local`** | the Workbench's *own* MCP (`vwb mcp`): composites, studies, investigations, discovery | local stdio | a **local workspace**, never compose-api | works today |
+| **`viva-mcp`** (plugin) | a thin connector over compose-api: runs, results, environments; no studies | local stdio, signed in as you | **compose-api** (cluster) | works today |
+| **`viva-mcp`** (hosted) | the same connector, served at `https://mcp.compose.cam.uchc.edu/mcp` | hosted HTTP | **compose-api** (cluster) | not live yet |
 
 ## 1. Add Vivarium to Claude
 
 === "Plugin (recommended)"
 
     The **viva** plugin brings the `viva:` skills and two connectors: **viva-local**
-    (runs models in a local workspace, no account) and **viva-mcp** (curated public
-    models on the hosted compose-api service).
+    (runs models in a local workspace, no account) and **viva-mcp** (runs composites and
+    curated public models on the compose-api cluster, signed in with your compose-api
+    login: run `uvx --from 'compose-api-client[cli]' compose-api auth login` once).
 
     - **Claude desktop app / Claude Science:** **Customize → Plugins → Add →
       Add marketplace → Add from a repository**, enter
@@ -41,13 +44,12 @@ in **where the work runs** and **how Claude reaches it**:
 
 === "Hosted connector only"
 
-    For claude.ai on any device, with nothing installed locally. Once the hosted
-    endpoint is live:
-    [**Add Vivarium (viva-mcp) to Claude**](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Vivarium%20%28viva-mcp%29&connectorUrl=https%3A%2F%2Fcompose.cam.uchc.edu%2Fmcp)
+    For claude.ai on any device, with nothing installed locally. **Not live yet.** Once
+    it is:
+    [**Add Vivarium (viva-mcp) to Claude**](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Vivarium%20%28viva-mcp%29&connectorUrl=https%3A%2F%2Fmcp.compose.cam.uchc.edu%2Fmcp)
     — or **Settings → Connectors → Add custom connector** with the URL
-    `https://compose.cam.uchc.edu/mcp`. Runs curated BioModels and BioSimulations
-    models anonymously (anonymous runs are public); your own composites need a
-    compose-api account. (See [status](claude-science.md).)
+    `https://mcp.compose.cam.uchc.edu/mcp`. You sign in with your compose-api
+    account, and your runs are private to you. (See [status](claude-science.md).)
 
 === "Local connector only"
 
@@ -74,12 +76,16 @@ Try one of these. Claude picks a model, runs it, and charts what comes back.
 
 | You ask | Claude uses | You get |
 |---|---|---|
-| Run or rerun a model with new parameters | `run_simulation`, `rerun`, `fetch_results` | Charts and tables from the numeric series |
-| See what's available | `list_composites`, `list_simulators`, `catalog` | Composites with their parameters; installed and installable simulators |
-| Add a simulator | `install_module`, `viva:model` | A new process in your workspace (persist installs: see below) |
-| Work with studies | `list_studies`, `study_detail`, `run_study`, `study_results` | Verdicts with their source and age, graded tests, run series |
-| Start / push an investigation | `create_investigation`, `discovery_status`, `discovery_next`, `discovery_apply`, `discovery_drive` | A new investigation from a question; the next open moves, filled through the engine's honesty gates |
+| Run or rerun a model in your workspace | viva-local `run_simulation`, `rerun`, `fetch_results` | Charts and tables from the numeric series |
+| Run a composite or a published model on compose-api | viva-mcp `run_simulation`, `run_biomodel`, `simulation_status`, `fetch_results` | A private run on the cluster, its evidence (`simulation_detail`, `simulation_trace`) and results |
+| See what's available | viva-local `list_composites`, `catalog`; viva-mcp `list_environments`, `environment_manifest`, `catalog` | Local composites with their parameters; compose-api's environments and the classes they provide |
+| Add a simulator | viva-local `install_module`, `viva:model` | A new process in your workspace (persist installs: see below) |
+| Work with studies | viva-local `list_studies`, `study_detail`, `run_study`, `study_results` | Verdicts with their source and age, graded tests, run series |
+| Start / push an investigation | viva-local `create_investigation`, `discovery_status`, `discovery_next`, `discovery_apply`, `discovery_drive` | A new investigation from a question; the next open moves, filled through the engine's honesty gates |
 | Share results | `vwb publish-runner`, `vivarium-workbench-publish --relative`, `viva:runner` | A page others can open, including a live run queue |
+
+Studies and the discovery loop are viva-local's today. They are planned to move to
+compose-api (the generative steps stay in your session); see [Claude Science](claude-science.md).
 
 ## 4. Tips that save time
 
