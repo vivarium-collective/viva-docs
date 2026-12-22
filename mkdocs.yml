@@ -144,6 +144,7 @@ nav:
           - tutorials/code/notebooks/10-composite-from-catalog.ipynb
           - tutorials/code/notebooks/11-recipe-parameter-estimation-ensemble.ipynb
           - tutorials/code/notebooks/12-process-contracts.ipynb
+          - tutorials/code/notebooks/13-contract-enforcement-in-depth.ipynb
   - Build models:
       - foundations/index.md
       - Concepts:
