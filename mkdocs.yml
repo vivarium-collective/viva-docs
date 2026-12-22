@@ -114,6 +114,12 @@ exclude_docs: |
   tutorials/code/**
   !tutorials/code/notebooks/*.ipynb
 
+# Rewrite relative .ipynb links inside rendered notebooks to final site URLs.
+# The notebook source keeps plain sibling .ipynb links (correct on GitHub/Colab);
+# this hook fixes them for the built site. See hooks/rewrite_notebook_links.py.
+hooks:
+  - hooks/rewrite_notebook_links.py
+
 extra:
   social:
     - icon: fontawesome/brands/github
