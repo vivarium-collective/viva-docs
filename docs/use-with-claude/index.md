@@ -7,10 +7,10 @@ tags:
 
 # Work with agents
 
-Ask Claude to simulate a biological system in plain words and get a real run back — as a chart
-in the chat, or a graded study in a workspace. Vivarium runs fine on its own (you never need an
-AI), but it was built so an assistant can drive it. There are two ways to connect it, differing
-in **where the work runs** and **how Claude reaches it**:
+Ask your agent to simulate a biological system in plain words and get a real run back — as a
+chart in the chat, or a graded study in a workspace. Vivarium runs fine on its own (you never
+need an AI), but it was built so an assistant can drive it. There are two ways to connect it,
+differing in **where the work runs** and **how your agent reaches it**:
 
 - **Claude Code (local)** — runs on **your machine**, against **your** workbench and files: the
   `viva:` skills + a local MCP (`viva-local`), editable installs, a localhost dashboard, full
@@ -64,7 +64,7 @@ in **where the work runs** and **how Claude reaches it**:
 
 ## 2. Ask for a simulation
 
-Try one of these. Claude picks a model, runs it, and charts what comes back.
+Try one of these. Your agent picks a model, runs it, and charts what comes back.
 
 - *Simulate a predator-prey system and show me how the cycle changes when prey grow faster.*
 - *Show me cells sorting by differential adhesion with a cellular Potts model, as a movie.*
@@ -72,9 +72,9 @@ Try one of these. Claude picks a model, runs it, and charts what comes back.
 - *What simulators can I use here? Install the cellular Potts module and run something with it.*
 - *Reproduce the studies in this workspace and tell me which verdicts still hold.*
 
-## 3. What Claude can do with it
+## 3. What an agent can do with it
 
-| You ask | Claude uses | You get |
+| You ask | Your agent uses | You get |
 |---|---|---|
 | Run or rerun a model in your workspace | viva-local `run_simulation`, `rerun`, `fetch_results` | Charts and tables from the numeric series |
 | Run a composite or a published model on compose-api | viva-mcp `run_simulation`, `run_biomodel`, `simulation_status`, `fetch_results` | A private run on the cluster, its evidence (`simulation_detail`, `simulation_trace`) and results |
