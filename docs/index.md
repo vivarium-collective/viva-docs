@@ -49,8 +49,8 @@ roll studies up into gated **investigations** — reproducible, inspectable scie
 
 <div class="viva-card part-reference" markdown>
 ### :material-robot-outline: [Work with agents](use-with-claude/index.md)
-Drive the whole loop with Claude: describe a model in plain words and get a real run, a graded
-study, or a published report back.
+Drive the whole loop from any agent or MCP client: describe a model in plain words and get a
+real run, a graded study, or a published report back.
 </div>
 
 </div>
@@ -63,7 +63,7 @@ reverse. Click through to any layer.
 <div class="stacknav">
 <a class="stacknav-layer part-reference" href="use-with-claude/">
 <span class="sn-name">viva-superpowers</span><span class="sn-pkg">the /viva-* skills</span>
-<span class="sn-desc">The Claude skills that author and run everything. All AI lives here, so the tool below stays auditable.</span>
+<span class="sn-desc">The /viva-* skills that author and run everything. All AI lives here, so the tool below stays auditable.</span>
 </a>
 <a class="stacknav-layer part-investigate" href="investigate/">
 <span class="sn-name">vivarium-workbench</span><span class="sn-pkg">the dashboard server</span>
@@ -83,9 +83,9 @@ Between the engine and the server sits a reusable **science layer** — `viva-co
 `viva-discovery-engine` — and dozens of ready-to-use simulators (COPASI, COBRA, CompuCell3D,
 Smoldyn, tellurium, and more) live in the **[module catalog](catalog.md)**.
 
-## Build with Claude
+## Build with an agent
 
-The **viva** plugin drives everything here with Claude — in **Claude Code**, **Cowork**, and
+The **viva** plugin drives everything here from an agent — in **Claude Code**, **Cowork**, and
 **Claude Science** (claude.ai chats). Install it, then describe the model you want:
 
 - *"Scaffold a vivarium workspace, build a Lotka–Volterra predator–prey composite, run it for 100 steps, and show the trajectory."*

@@ -149,7 +149,7 @@ Two ways to add them:
 vivarium-workbench local init --pypi --with cpm,munk
 vivarium-workbench local init --list-modules      # see the set
 
-# mid-session — have Claude install one through the connector
+# mid-session — have your agent install one through the connector
 # (the install_module tool; gated to exactly the curated set)
 ```
 

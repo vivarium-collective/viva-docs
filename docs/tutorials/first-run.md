@@ -120,7 +120,7 @@ Wrap a question, a pass/fail bar, and a verdict around a run:
 </div>
 
 <div class="viva-card part-reference" markdown>
-### Drive it with Claude
+### Drive it with an agent
 Let an agent build and run investigations:
 [Work with agents](../use-with-claude/index.md).
 </div>
